@@ -1,6 +1,6 @@
 package com.badminimum.jafig.api.config.exception;
 
-public final class NodePathException extends RuntimeException {
+public final class NodePathException extends JafigException.Unchecked {
     private NodePathException(String message, Object... args) {
         super(String.format(message, args));
     }

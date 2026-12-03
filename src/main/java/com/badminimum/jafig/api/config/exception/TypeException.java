@@ -8,7 +8,7 @@ import java.util.Objects;
 
 @SuppressWarnings("unused")
 @NullMarked
-public class TypeException extends RuntimeException {
+public class TypeException extends JafigException.Unchecked {
     public TypeException(String message) {
         super(Objects.requireNonNull(message));
     }

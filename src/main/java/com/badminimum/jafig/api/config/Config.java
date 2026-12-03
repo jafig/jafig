@@ -12,9 +12,11 @@ import java.util.Optional;
 import java.util.function.Consumer;
 
 public interface Config {
+    ConfigSettings settings();
+
     ImmutableMap<NodePath, Node> nodes();
 
-    <T> Optional<Node> node(NodePath nodePath);
+    Optional<Node> node(NodePath nodePath);
 
     <T> Optional<ValueNode<T>> node(TypedNodePath<T> typedNodePath);
 
@@ -23,4 +25,9 @@ public interface Config {
     Config edit(Consumer<EditTransaction> transactionConsumer);
 
     EditResult tryEdit(Consumer<EditTransaction> transaction);
+
+    interface Persistent extends Config {
+        @Override
+        ConfigSettings.Persistent settings();
+    }
 }
