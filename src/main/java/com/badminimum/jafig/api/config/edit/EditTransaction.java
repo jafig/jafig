@@ -1,11 +1,11 @@
 package com.badminimum.jafig.api.config.edit;
 
-import com.badminimum.jafig.api.config.node.Node;
 import com.badminimum.jafig.api.config.node.path.NodePath;
 import com.badminimum.jafig.api.config.node.path.TypedNodePath;
 import com.badminimum.jafig.api.config.node.value.ValueNode;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
+import org.w3c.dom.Node;
 
 import java.util.function.Function;
 

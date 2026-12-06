@@ -1,5 +1,6 @@
 package com.badminimum.jafig.api.config.env;
 
+import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.Nullable;
 
 import java.io.IOException;
@@ -14,5 +15,10 @@ public record EnvBinding<T extends @Nullable Object>(String variable, @Nullable 
                 return null;
             }
         });
+    }
+
+    @Override
+    public @NotNull String toString() {
+        return "env(" + this.variable + ')';
     }
 }

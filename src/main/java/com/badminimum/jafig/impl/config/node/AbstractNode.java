@@ -1,8 +1,8 @@
 package com.badminimum.jafig.impl.config.node;
 
-import com.badminimum.jafig.api.config.node.Node;
 import com.badminimum.jafig.api.config.node.path.NodePath;
 import org.jspecify.annotations.NullMarked;
+import org.w3c.dom.Node;
 
 @NullMarked
 public abstract non-sealed class AbstractNode implements Node {

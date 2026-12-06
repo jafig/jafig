@@ -1,8 +1,8 @@
 package com.badminimum.jafig.api.config.exception;
 
-import com.badminimum.jafig.api.config.node.Node;
 import com.google.common.reflect.TypeToken;
 import org.jspecify.annotations.NullMarked;
+import org.w3c.dom.Node;
 
 import java.util.Objects;
 

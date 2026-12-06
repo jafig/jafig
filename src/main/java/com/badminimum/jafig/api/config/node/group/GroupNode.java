@@ -1,9 +1,9 @@
 package com.badminimum.jafig.api.config.node.group;
 
-import com.badminimum.jafig.api.config.node.Node;
 import com.badminimum.jafig.api.config.node.path.ListNodePath;
+import com.badminimum.jafig.api.config.schema.NodeSchema;
 
-public sealed interface GroupNode extends Node permits GroupNode.List {
+public sealed interface GroupNode extends NodeSchema permits GroupNode.List {
 
     /// ```yaml
     /// names: # <- This is the ListNode
@@ -20,7 +20,7 @@ public sealed interface GroupNode extends Node permits GroupNode.List {
     ///   host: ...
     ///   port: ...
     /// ```
-    /// This interface doesn't exist since it is the default, if there is a GroupNode.List at a specific NodePath then
+    /// This interface doesn't exist since it is the default, if a GroupNode.List exists at a specific NodePath then
     /// it's a list, otherwise an object.
     /// <br />
     /// non-sealed interface ObjectNode extends GroupNode { }

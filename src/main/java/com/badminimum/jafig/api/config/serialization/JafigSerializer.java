@@ -1,11 +1,11 @@
 package com.badminimum.jafig.api.config.serialization;
 
-import com.badminimum.jafig.api.config.node.Node;
 import com.badminimum.jafig.api.config.node.path.NodePath;
 import com.badminimum.jafig.api.config.node.path.StructuralNodePath;
 import com.badminimum.jafig.api.config.node.value.ValueNode;
 import com.google.common.reflect.TypeToken;
 import org.jspecify.annotations.NullMarked;
+import org.w3c.dom.Node;
 
 import java.util.Map;
 import java.util.Optional;

@@ -4,11 +4,11 @@ import com.badminimum.jafig.api.config.Config;
 import com.badminimum.jafig.api.config.edit.EditResult;
 import com.badminimum.jafig.api.config.edit.EditTransaction;
 import com.badminimum.jafig.api.config.exception.TypeException;
-import com.badminimum.jafig.api.config.node.Node;
 import com.badminimum.jafig.api.config.node.path.NodePath;
 import com.badminimum.jafig.api.config.node.path.TypedNodePath;
 import com.badminimum.jafig.api.config.node.value.ValueNode;
 import com.google.common.collect.ImmutableMap;
+import org.w3c.dom.Node;
 
 import java.util.Optional;
 import java.util.function.Consumer;

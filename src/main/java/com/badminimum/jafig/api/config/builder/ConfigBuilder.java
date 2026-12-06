@@ -3,9 +3,12 @@ package com.badminimum.jafig.api.config.builder;
 import com.badminimum.jafig.api.config.Config;
 import com.badminimum.jafig.api.config.exception.NotImplementedException;
 import com.badminimum.jafig.api.config.failure.FailureHandler;
-import com.badminimum.jafig.api.config.storage.ConfigSink;
-import com.badminimum.jafig.api.config.storage.ConfigSource;
+import com.badminimum.jafig.api.config.serialization.JafigSerializer;
+import com.badminimum.jafig.api.config.storage.ConfigReader;
 import com.badminimum.jafig.api.config.storage.ConfigStore;
+import com.badminimum.jafig.api.config.storage.ConfigWriter;
+
+import java.util.Collection;
 
 public interface ConfigBuilder<C extends Config, B extends ConfigBuilder<C, B>> {
     static InMemory inMemory() {
@@ -16,13 +19,19 @@ public interface ConfigBuilder<C extends Config, B extends ConfigBuilder<C, B>> 
         throw new NotImplementedException();
     }
 
-    static Persistent persistent(ConfigSink sink, ConfigSource source) {
+    static Persistent persistent(ConfigWriter writer, ConfigReader reader) {
         throw new NotImplementedException();
     }
 
     B validationFailureHandler(FailureHandler handler);
 
     B serializationFailureHandler(FailureHandler handler);
+
+    B serializers(Collection<JafigSerializer<?>> serializers);
+
+    B serializers(JafigSerializer<?>... serializers);
+
+    B serializer(JafigSerializer<?> serializer);
 
     C build();
 
