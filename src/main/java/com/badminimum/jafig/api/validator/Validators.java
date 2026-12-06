@@ -9,15 +9,12 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 @NullMarked
-public final class Validators {
-    private Validators() {
-    }
-
-    public static <T> Validator<T> empty() {
+public interface Validators {
+    static <T> Validator<T> empty() {
         return (T ignored, ValidationContext ignored2) -> {};
     }
 
-    public static <T> Validator<@Nullable T> notNull() {
+    static <T> Validator<@Nullable T> notNull() {
         return (@Nullable T item, ValidationContext ctx) -> {
             if (item != null) {
                 return;
@@ -26,7 +23,7 @@ public final class Validators {
         };
     }
 
-    public static <T extends Comparable<? super T>> Validator<T> min(T minimum) {
+    static <T extends Comparable<? super T>> Validator<T> min(T minimum) {
         return (T item, ValidationContext ctx) -> {
             if (item.compareTo(minimum) >= 0) {
                 return;
@@ -35,7 +32,7 @@ public final class Validators {
         };
     }
 
-    public static <T extends Comparable<? super T>> Validator<T> max(T maximum) {
+    static <T extends Comparable<? super T>> Validator<T> max(T maximum) {
         return (T item, ValidationContext ctx) -> {
             if (item.compareTo(maximum) <= 0) {
                 return;
@@ -44,7 +41,7 @@ public final class Validators {
         };
     }
 
-    public static <T extends Comparable<? super T>> Validator<T> range(T min, T max) {
+    static <T extends Comparable<? super T>> Validator<T> range(T min, T max) {
         return (T item, ValidationContext ctx) -> {
             if ((item.compareTo(min) >= 0) && (item.compareTo(max) <= 0)) {
                 return;
@@ -54,7 +51,7 @@ public final class Validators {
         };
     }
 
-    public static Validator<String> notBlank() {
+    static Validator<String> notBlank() {
         return (String text, ValidationContext ctx) -> {
             if (!text.isBlank()) {
                 return;
@@ -63,7 +60,7 @@ public final class Validators {
         };
     }
 
-    public static Validator<String> matches(Pattern pattern) {
+    static Validator<String> matches(Pattern pattern) {
         return (String text, ValidationContext ctx) -> {
             final Matcher matcher = pattern.matcher(text);
             if (matcher.matches()) {
@@ -74,11 +71,11 @@ public final class Validators {
     }
 
     @SafeVarargs
-    public static <T> Validator<T> oneOf(T... items) {
+    static <T> Validator<T> oneOf(T... items) {
         return oneOf(Arrays.asList(items));
     }
 
-    public static <T> Validator<T> oneOf(Collection<? extends T> items) {
+    static <T> Validator<T> oneOf(Collection<? extends T> items) {
         return (T item, ValidationContext ctx) -> {
             if (items.contains(item)) {
                 return;
@@ -88,11 +85,11 @@ public final class Validators {
     }
 
     @SafeVarargs
-    public static <T> Validator<T> notIn(T... items) {
+    static <T> Validator<T> notIn(T... items) {
         return notIn(Arrays.asList(items));
     }
 
-    public static <T> Validator<T> notIn(Collection<? extends T> items) {
+    static <T> Validator<T> notIn(Collection<? extends T> items) {
         return (T item, ValidationContext ctx) -> {
             if (!items.contains(item)) {
                 return;
@@ -101,7 +98,7 @@ public final class Validators {
         };
     }
 
-    public static <T> Validator<T[]> notEmptyArray() {
+    static <T> Validator<T[]> notEmptyArray() {
         return (T[] items, ValidationContext ctx) -> {
             if (items.length != 0) {
                 return;
@@ -110,7 +107,7 @@ public final class Validators {
         };
     }
 
-    public static <C extends Collection<?>> Validator<C> notEmpty() {
+    static <C extends Collection<?>> Validator<C> notEmpty() {
         return (C item, ValidationContext ctx) -> {
             if (!item.isEmpty()) {
                 return;

@@ -9,6 +9,7 @@ import com.badminimum.jafig.api.path.TypedNodePath;
 import com.badminimum.jafig.api.serialization.JafigSerializer;
 import com.badminimum.jafig.api.validator.Validator;
 import com.badminimum.jafig.api.validator.Validators;
+import com.badminimum.jafig.impl.env.EnvBindingImpl;
 import com.google.common.reflect.TypeToken;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
@@ -73,7 +74,7 @@ public class ValueNodeBuilderImpl<T>
 
         record Env<T>(String variable, @Nullable EnvAdapter<T> adapter) implements EnvOrValue<T> {
             EnvBinding<T> toBinding() {
-                return new EnvBinding<>(this.variable, this.adapter);
+                return new EnvBindingImpl<>(this.variable, this.adapter);
             }
         }
 

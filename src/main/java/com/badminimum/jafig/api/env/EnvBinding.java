@@ -1,14 +1,16 @@
 package com.badminimum.jafig.api.env;
 
-import org.jetbrains.annotations.NotNull;
+import com.badminimum.jafig.impl.env.EnvBindingImpl;
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import java.io.IOException;
 import java.nio.file.Path;
 
-public record EnvBinding<T extends @Nullable Object>(String variable, @Nullable EnvAdapter<T> adapter) {
-    public static EnvBinding<@Nullable Path> path(String key) {
-        return new EnvBinding<>(key, (String input) -> {
+@NullMarked
+public interface EnvBinding<T extends @Nullable Object> {
+    static EnvBindingImpl<@Nullable Path> path(String key) {
+        return new EnvBindingImpl<>(key, (String input) -> {
             try {
                 return Path.of(input).toRealPath();
             } catch (IllegalArgumentException | IOException ex) {
@@ -17,8 +19,7 @@ public record EnvBinding<T extends @Nullable Object>(String variable, @Nullable 
         });
     }
 
-    @Override
-    public @NotNull String toString() {
-        return "env(" + this.variable + ')';
-    }
+    String variable();
+
+    @Nullable EnvAdapter<T> adapter();
 }

@@ -1,6 +1,8 @@
 package com.badminimum.jafig.api.env.predefined;
 
 import com.badminimum.jafig.api.env.EnvBinding;
+import com.badminimum.jafig.impl.env.EnvBindingImpl;
+import com.badminimum.jafig.impl.env.predefined.LangResultImpl;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
@@ -10,27 +12,25 @@ import java.util.Collection;
 import java.util.Locale;
 import java.util.stream.Stream;
 
-// All nulls in EnvBinding are the culprits for DataFlowIssue warnings, but they are handled correctly in the code.
 @NullMarked
-public final class EnvKeys {
+public interface EnvKeys {
 
-    public static final EnvBinding<String> DEBUGGER_ID = new EnvBinding<>("DEBUGGER_ID", (String t) -> t);
-    public static final EnvBinding<Boolean> DEBUGGING_ENABLED = new EnvBinding<>("DEBUGGER_ENABLED",
-            Boolean::parseBoolean);
-    public static final EnvBinding<@Nullable Integer> DISPLAY = new EnvBinding<>("DISPLAY", (String input) -> {
+    EnvBinding<String> DEBUGGER_ID = new EnvBindingImpl<>("DEBUGGER_ID", (String t) -> t);
+    EnvBinding<Boolean> DEBUGGING_ENABLED = new EnvBindingImpl<>("DEBUGGER_ENABLED", Boolean::parseBoolean);
+    EnvBinding<@Nullable Integer> DISPLAY = new EnvBindingImpl<>("DISPLAY", (String input) -> {
         try {
             return Integer.parseInt(input.substring(1));
         } catch (NumberFormatException e) {
             return null;
         }
     });
-    public static final EnvBinding<@Nullable Path> EDITOR = EnvBinding.path("EDITOR");
-    public static final EnvBinding<@Nullable Path> HOME = EnvBinding.path("HOME");
-    public static final EnvBinding<@Nullable LangResult> LANG = new EnvBinding<>("LANG", (String input) -> {
+    EnvBinding<@Nullable Path> EDITOR = EnvBinding.path("EDITOR");
+    EnvBinding<@Nullable Path> HOME = EnvBinding.path("HOME");
+    EnvBinding<@Nullable LangResult> LANG = new EnvBindingImpl<>("LANG", (String input) -> {
         String[] split = input.split("\\.", 2);
-        return (split.length != 2) ? null : new LangResult(Locale.of(split[0]), split[1]);
+        return (split.length != 2) ? null : new LangResultImpl(Locale.of(split[0]), split[1]);
     });
-    public static final EnvBinding<@Nullable Collection<Path>> PATHS = new EnvBinding<>("PATH", (String input) -> {
+    EnvBinding<@Nullable Collection<Path>> PATHS = new EnvBindingImpl<>("PATH", (String input) -> {
         var split = input.split(";");
         try {
             return Stream.of(split).map((String stringPath) -> {
@@ -44,11 +44,7 @@ public final class EnvKeys {
             return null;
         }
     });
-    public static final EnvBinding<@Nullable Path> SHELL = EnvBinding.path("SHELL");
-    public static final EnvBinding<String> USER = new EnvBinding<>("USER", (String t) -> t);
-
-    private EnvKeys() {
-
-    }
+    EnvBinding<@Nullable Path> SHELL = EnvBinding.path("SHELL");
+    EnvBinding<String> USER = new EnvBindingImpl<>("USER", (String t) -> t);
 }
 
