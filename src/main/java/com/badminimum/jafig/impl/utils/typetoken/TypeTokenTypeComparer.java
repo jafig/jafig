@@ -5,7 +5,6 @@ import org.jspecify.annotations.NullMarked;
 
 import java.util.Collection;
 import java.util.Map;
-import java.util.Objects;
 
 @SuppressWarnings("unused")
 
@@ -15,8 +14,7 @@ final class TypeTokenTypeComparer {
     }
 
     static <T> boolean hasCorrectType(T value, TypeToken<?> typeToken) {
-        Objects.requireNonNull(value);
-        Objects.requireNonNull(typeToken);
+
 
         final var baseType = typeToken.getRawType();
 
@@ -42,8 +40,7 @@ final class TypeTokenTypeComparer {
     }
 
     private static boolean map(Map<?, ?> map, TypeToken<?> typeToken) {
-        Objects.requireNonNull(map);
-        Objects.requireNonNull(typeToken);
+
 
         if (map.isEmpty()) {
             return true;

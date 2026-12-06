@@ -55,28 +55,7 @@
     </inspection_tool>
     <inspection_tool class="ConstantMathCall" enabled="true" level="WARNING" enabled_by_default="true" />
     <inspection_tool class="ControlFlowStatementWithoutBraces" enabled="true" level="WARNING" enabled_by_default="true" editorAttributes="WARNING_ATTRIBUTES" />
-    <inspection_tool class="CustomRegExpInspection" enabled="true" level="WARNING" enabled_by_default="true">
-      <option name="myConfigurations">
-        <list>
-          <RegExpInspectionConfiguration>
-            <option name="name" value="SafeCompletableFuture" />
-            <option name="problemDescriptor" value="Use SafeCompletableFuture over CompletableFuture as this handles exceptions correctly" />
-            <option name="suppressId" value="UnsafeCompletableFuture" />
-            <option name="uuid" value="382adfcc-1789-3694-acc7-52c751926b0d" />
-            <option name="patterns">
-              <list>
-                <InspectionPattern>
-                  <option name="regExp" value="\sCompletableFuture" />
-                  <option name="_fileType" value="JAVA" />
-                  <option name="searchContext" value="ANY" />
-                  <option name="replacement" value="SafeCompletableFuture" />
-                </InspectionPattern>
-              </list>
-            </option>
-          </RegExpInspectionConfiguration>
-        </list>
-      </option>
-    </inspection_tool>
+    <inspection_tool class="CustomRegExpInspection" enabled="true" level="WARNING" enabled_by_default="true" />
     <inspection_tool class="DeclareCollectionAsInterface" enabled="true" level="WARNING" enabled_by_default="true">
       <option name="ignoreLocalVariables" value="false" />
       <option name="ignorePrivateMethodsAndFields" value="false" />

@@ -1,6 +1,6 @@
 package com.badminimum.jafig.impl.utils.typetoken;
 
-import com.badminimum.jafig.api.config.exception.TypeException;
+import com.badminimum.jafig.api.exception.TypeException;
 import com.google.common.reflect.TypeToken;
 import org.jspecify.annotations.NullMarked;
 

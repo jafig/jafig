@@ -1,0 +1,12 @@
+package com.badminimum.jafig.impl.node.path;
+
+import com.badminimum.jafig.api.path.StructuralNodePath;
+import com.google.common.collect.ImmutableList;
+import org.jspecify.annotations.NullMarked;
+
+@NullMarked
+public class StructuralNodePathImpl extends AbstractNodePath implements StructuralNodePath {
+    public StructuralNodePathImpl(ImmutableList<String> keys) {
+        super(keys);
+    }
+}
