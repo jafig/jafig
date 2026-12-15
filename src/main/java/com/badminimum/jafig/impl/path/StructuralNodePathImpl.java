@@ -1,4 +1,4 @@
-package com.badminimum.jafig.impl.node.path;
+package com.badminimum.jafig.impl.path;
 
 import com.badminimum.jafig.api.path.StructuralNodePath;
 import com.google.common.collect.ImmutableList;

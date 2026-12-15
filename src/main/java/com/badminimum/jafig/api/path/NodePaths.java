@@ -1,7 +1,7 @@
 package com.badminimum.jafig.api.path;
 
 import com.badminimum.jafig.api.exception.NodePathException;
-import com.badminimum.jafig.impl.node.path.StructuralNodePathImpl;
+import com.badminimum.jafig.impl.path.StructuralNodePathImpl;
 import com.badminimum.jafig.impl.utils.immutable.ImmutableUtils;
 import com.google.common.collect.ImmutableList;
 import org.jspecify.annotations.NullMarked;

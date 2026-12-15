@@ -1,13 +1,13 @@
 package com.badminimum.jafig.api.path;
 
-import com.badminimum.jafig.impl.node.path.AbstractNodePath;
+import com.badminimum.jafig.impl.path.AbstractNodePath;
 import com.google.common.collect.ImmutableList;
 import org.jspecify.annotations.NullMarked;
 
 import java.util.Optional;
 
 @NullMarked
-public sealed interface NodePath permits TypedNodePath, StructuralNodePath, AbstractNodePath {
+public sealed interface NodePath permits SchemaNodePath, StructuralNodePath, TypedNodePath, AbstractNodePath {
     ImmutableList<String> keys();
 
     default Optional<StructuralNodePath> parent() {
