@@ -9,7 +9,7 @@ import java.nio.file.Path;
 
 @NullMarked
 public interface EnvBinding<T extends @Nullable Object> {
-    static EnvBindingImpl<@Nullable Path> path(String key) {
+    static EnvBinding<@Nullable Path> path(String key) {
         return new EnvBindingImpl<>(key, (String input) -> {
             try {
                 return Path.of(input).toRealPath();

@@ -2,17 +2,35 @@ package com.badminimum.jafig.api.validator;
 
 import com.badminimum.jafig.api.path.NodePath;
 import com.badminimum.jafig.api.path.TypedNodePath;
+import com.badminimum.jafig.api.result.issue.Issue;
+import com.badminimum.jafig.api.result.issue.IssueBuilder;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Optional;
 
 @NullMarked
-public interface ValidationContext {
+public interface ValidationContext<T extends @Nullable Object> {
     NodePath path();
 
-    void error(String message, Object... args);
+    T value();
 
-    void error(NodePath at, String message, Object... args);
+    <V> Optional<V> value(TypedNodePath<V> other); // get value of another node
 
-    <V> Optional<V> get(TypedNodePath<V> other);
+    default IssueBuilder.RequiresKindAndSeverityAndMessageAndLocationAndCause issueBuilder() {
+        return this.issueBuilderFor(this.path()).input(this.value());
+    }
+
+    default IssueBuilder.RequiresKindAndMessageAndLocationAndCause issueBuilder(Issue.Severity severity) {
+        return this.issueBuilderFor(this.path(), severity).input(this.value());
+    }
+
+    default IssueBuilder.RequiresKindAndSeverityAndMessageAndInputAndLocationAndCause issueBuilderFor(NodePath path) {
+        return Issue.builder().phase(Issue.Phase.VALIDATION).nodePath(path);
+    }
+
+    default IssueBuilder.RequiresKindAndMessageAndInputAndLocationAndCause issueBuilderFor(NodePath path,
+            Issue.Severity severity) {
+        return Issue.builder().phase(Issue.Phase.VALIDATION).severity(severity).nodePath(path);
+    }
 }

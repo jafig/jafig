@@ -3,12 +3,13 @@ package com.badminimum.jafig.api.serialization;
 import com.badminimum.jafig.api.ValueNode;
 import com.badminimum.jafig.api.path.NodePath;
 import com.badminimum.jafig.api.path.StructuralNodePath;
+import com.badminimum.jafig.api.result.Empty;
+import com.badminimum.jafig.api.result.Result;
 import com.badminimum.jafig.api.schema.NodeSchema;
 import com.google.common.reflect.TypeToken;
 import org.jspecify.annotations.NullMarked;
 
 import java.util.Map;
-import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Stream;
 
@@ -30,15 +31,15 @@ public interface JafigSerializer<T> {
     /// Using NodePath since the Serializer can write one value instead of creating a new tree.
     boolean canDeserialize(Reader reader);
 
-    /// Only executes when `canBeConstructed` is true
-    /// You can use relative NodePaths with Reader#find and Reader#require.
-    T deserialize(Reader reader);
+    /// Only executes when `canDeserialize` is true
+    /// You can use relative NodePaths with Reader#find.
+    Result<T> deserialize(Reader reader);
 
-    /// Only executes when `canBeConstructed` is true
+    /// Only executes when `canSerialize` is true
     /// Return type mimics the flatmap from Config, returns a map of all nodes with their node paths.
     /// Once all serializers ran this is merged with the value of all other serializers and then with the config's
     /// flatmap.
-    void serialize(Writer writer, T value);
+    Result<Empty> serialize(Writer writer, T value);
 
     /// Reads the nodes for a serializer, root is the node path from the ValueNode.
     /// With that I mean that a ValueNode is expected, but the file on disk has it as a object/list node. The key
@@ -55,24 +56,19 @@ public interface JafigSerializer<T> {
     interface Reader {
         NodePath root();
 
-        NodeSchema require(StructuralNodePath structuralNodePath);
+        Result<NodeSchema> find(StructuralNodePath structuralNodePath);
 
-        Optional<NodeSchema> find(StructuralNodePath structuralNodePath);
+        <T> Result<ValueNode<T>> find(StructuralNodePath structuralNodePath, TypeToken<T> typeToken);
 
-        <T> ValueNode<T> require(StructuralNodePath structuralNodePath, TypeToken<T> typeToken);
-
-        <T> Optional<ValueNode<T>> find(StructuralNodePath structuralNodePath, TypeToken<T> typeToken);
-
-        /// Empty when it hits a leaf. (ValueNode)
         /// Contains the keys from {@link Reader#immediateChildren(StructuralNodePath)}
-        Set<String> immediateChildKeys(StructuralNodePath structuralNodePath);
+        Result<Set<String>> immediateChildKeys(StructuralNodePath structuralNodePath);
 
-        Stream<NodeSchema> immediateChildren(StructuralNodePath structuralNodePath);
+        Result<Stream<NodeSchema>> immediateChildren(StructuralNodePath structuralNodePath);
     }
 
     /// Writing at a path not prefixed by {@link root()} is a contract violation, behavior is set by Config.
     interface Writer {
-        void node(NodePath path, NodeSchema node);
+        Result<Empty> node(NodePath path, NodeSchema node);
 
         /// Same as the example from {@link Reader}'s docs. Is the ValueNode<?>'s path.
         NodePath root();

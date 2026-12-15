@@ -1,30 +1,32 @@
 package com.badminimum.jafig.api;
 
-import com.badminimum.jafig.api.edit.EditResult;
 import com.badminimum.jafig.api.edit.EditTransaction;
 import com.badminimum.jafig.api.path.NodePath;
 import com.badminimum.jafig.api.path.TypedNodePath;
+import com.badminimum.jafig.api.result.Result;
 import com.badminimum.jafig.api.schema.ConfigSchema;
 import com.badminimum.jafig.api.schema.NodeSchema;
 
-import java.util.Optional;
 import java.util.function.Consumer;
 
-public interface Config extends ConfigSchema {
+public interface Config<C extends Config> extends ConfigSchema {
     @Override
     ConfigSettings settings();
 
-    Optional<NodeSchema> node(NodePath nodePath);
+    Result<NodeSchema> node(NodePath nodePath);
 
-    <T> Optional<ValueNode<T>> node(TypedNodePath<T> typedNodePath);
+    <T> Result<ValueNode<T>> node(TypedNodePath<T> typedNodePath);
 
-    <T> Optional<T> get(TypedNodePath<T> typedNodePath);
+    <T> Result<T> get(TypedNodePath<T> typedNodePath);
 
-    Config edit(Consumer<EditTransaction> transactionConsumer);
+    Result<C> edit(Consumer<EditTransaction> transaction);
 
-    EditResult tryEdit(Consumer<EditTransaction> transaction);
+    interface InMemory extends Config<InMemory> {
+        @Override
+        ConfigSettings.InMemory settings();
+    }
 
-    interface Persistent extends Config {
+    interface Persistent extends Config<Persistent> {
         @Override
         ConfigSettings.Persistent settings();
     }

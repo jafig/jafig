@@ -2,7 +2,8 @@ package com.badminimum.jafig.api.builder;
 
 import com.badminimum.jafig.api.Config;
 import com.badminimum.jafig.api.exception.NotImplementedException;
-import com.badminimum.jafig.api.failure.FailureHandler;
+import com.badminimum.jafig.api.result.Result;
+import com.badminimum.jafig.api.result.issue.IssueHandler;
 import com.badminimum.jafig.api.serialization.JafigSerializer;
 import com.badminimum.jafig.api.storage.ConfigReader;
 import com.badminimum.jafig.api.storage.ConfigStore;
@@ -10,7 +11,7 @@ import com.badminimum.jafig.api.storage.ConfigWriter;
 
 import java.util.Collection;
 
-public interface ConfigBuilder<C extends Config, B extends ConfigBuilder<C, B>> {
+public interface ConfigBuilder<C extends Config<C>, B extends ConfigBuilder<C, B>> {
     static InMemory inMemory() {
         throw new NotImplementedException();
     }
@@ -23,9 +24,9 @@ public interface ConfigBuilder<C extends Config, B extends ConfigBuilder<C, B>> 
         throw new NotImplementedException();
     }
 
-    B validationFailureHandler(FailureHandler handler);
+    B validationFailureHandler(IssueHandler handler);
 
-    B serializationFailureHandler(FailureHandler handler);
+    B serializationFailureHandler(IssueHandler handler);
 
     B serializers(Collection<JafigSerializer<?>> serializers);
 
@@ -33,9 +34,9 @@ public interface ConfigBuilder<C extends Config, B extends ConfigBuilder<C, B>> 
 
     B serializer(JafigSerializer<?> serializer);
 
-    C build();
+    Result<C> build();
 
-    interface InMemory extends ConfigBuilder<Config, InMemory> {
+    interface InMemory extends ConfigBuilder<Config.InMemory, InMemory> {
     }
 
     interface Persistent extends ConfigBuilder<Config.Persistent, Persistent> {

@@ -1,21 +1,9 @@
 package com.badminimum.jafig.api.storage;
 
-import com.badminimum.jafig.api.failure.Failure;
 import com.badminimum.jafig.api.path.NodePath;
+import com.badminimum.jafig.api.result.Result;
 import com.google.common.collect.ImmutableMap;
-import org.jspecify.annotations.Nullable;
 
 public interface ReadConfig {
-    ImmutableMap<NodePath, NodeResult> structure();
-
-    sealed interface NodeResult permits NodeResult.Absent, NodeResult.FailedSerialization, NodeResult.Value {
-        record Value<T>(@Nullable T value) implements NodeResult {
-        }
-
-        record Absent() implements NodeResult {
-        }
-
-        record FailedSerialization(Failure.Serialization failure) implements NodeResult {
-        }
-    }
+    ImmutableMap<NodePath, Result<?>> structure();
 }
