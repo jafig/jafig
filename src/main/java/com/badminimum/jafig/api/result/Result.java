@@ -6,6 +6,7 @@ import com.badminimum.jafig.api.result.issue.Issue;
 import com.badminimum.jafig.api.result.tuple.Pair;
 import com.google.common.collect.ImmutableList;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
@@ -16,7 +17,7 @@ import java.util.function.Supplier;
 import java.util.stream.Stream;
 
 @NullMarked
-public sealed interface Result<T> permits Result.Success, Result.Failure {
+public sealed interface Result<T extends @Nullable Object> permits Result.Success, Result.Failure {
     <R> Result<R> map(Function<? super T, ? extends R> transformer);
 
     <R> Result<R> flatMap(Function<? super T, Result<R>> transformer);
@@ -25,7 +26,7 @@ public sealed interface Result<T> permits Result.Success, Result.Failure {
 
     Result<T> ensure(Predicate<? super T> predicate, Supplier<? extends Issue> issue);
 
-    Result<Empty> ignoreElement();
+    Result<Void> ignoreElement();
 
     Result<T> mapIssues(Function<Issue, Optional<Issue>> transformer);
 
@@ -96,11 +97,11 @@ public sealed interface Result<T> permits Result.Success, Result.Failure {
 
     CompletableFuture<T> toCompletableFuture();
 
-    non-sealed interface Success<T> extends Result<T> {
+    non-sealed interface Success<T extends @Nullable Object> extends Result<T> {
         T value();
     }
 
-    non-sealed interface Failure<T> extends Result<T> {
+    non-sealed interface Failure<T extends @Nullable Object> extends Result<T> {
     }
 
     // not thread safe

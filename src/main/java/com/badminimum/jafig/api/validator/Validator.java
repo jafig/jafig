@@ -1,6 +1,5 @@
 package com.badminimum.jafig.api.validator;
 
-import com.badminimum.jafig.api.result.Empty;
 import com.badminimum.jafig.api.result.Result;
 import com.badminimum.jafig.api.result.Results;
 import com.badminimum.jafig.api.result.issue.Issue;
@@ -30,5 +29,5 @@ public interface Validator<T extends @Nullable Object> {
         };
     }
 
-    Result<Empty> validate(ValidationContext<T> context);
+    Result<Void> validate(ValidationContext<T> context);
 }

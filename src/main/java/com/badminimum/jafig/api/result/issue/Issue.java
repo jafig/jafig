@@ -30,7 +30,7 @@ public interface Issue {
     @RequiredForBuild
     Severity severity();
 
-    @RequiredForBuild(name = "formattedMessage")
+    @OptionalForBuild(name = "formattedMessage")
     String message();
 
     @OptionalForBuild
@@ -42,11 +42,7 @@ public interface Issue {
     @OptionalForBuild
     Optional<Exception> cause();
 
-    Optional<Issue> previous();
-
     Issue redacted();
-
-    Issue atPath(NodePath path); // Re-routes path: Appends path to current one or replaces it if current one is ROOT
 
     Issue withPath(NodePath path);
 
@@ -169,7 +165,6 @@ public interface Issue {
     }
 
     interface Location {
-
         int line();
 
         int column();

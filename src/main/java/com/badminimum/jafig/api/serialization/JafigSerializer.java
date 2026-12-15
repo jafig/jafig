@@ -3,7 +3,6 @@ package com.badminimum.jafig.api.serialization;
 import com.badminimum.jafig.api.ValueNode;
 import com.badminimum.jafig.api.path.NodePath;
 import com.badminimum.jafig.api.path.StructuralNodePath;
-import com.badminimum.jafig.api.result.Empty;
 import com.badminimum.jafig.api.result.Result;
 import com.badminimum.jafig.api.schema.NodeSchema;
 import com.google.common.reflect.TypeToken;
@@ -39,7 +38,7 @@ public interface JafigSerializer<T> {
     /// Return type mimics the flatmap from Config, returns a map of all nodes with their node paths.
     /// Once all serializers ran this is merged with the value of all other serializers and then with the config's
     /// flatmap.
-    Result<Empty> serialize(Writer writer, T value);
+    Result<Void> serialize(Writer writer, T value);
 
     /// Reads the nodes for a serializer, root is the node path from the ValueNode.
     /// With that I mean that a ValueNode is expected, but the file on disk has it as a object/list node. The key
@@ -68,7 +67,7 @@ public interface JafigSerializer<T> {
 
     /// Writing at a path not prefixed by {@link root()} is a contract violation, behavior is set by Config.
     interface Writer {
-        Result<Empty> node(NodePath path, NodeSchema node);
+        Result<Void> node(NodePath path, NodeSchema node);
 
         /// Same as the example from {@link Reader}'s docs. Is the ValueNode<?>'s path.
         NodePath root();

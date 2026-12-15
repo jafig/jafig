@@ -41,16 +41,16 @@ public interface Results {
         throw new NotImplementedException();
     }
 
-    static Success<Empty> empty() {
+    static Success<Void> empty() {
         throw new NotImplementedException();
     }
 
-    static Success<Empty> empty(Issue... issues) {
+    static Success<Void> empty(Issue... issues) {
         Objects.requireNonNull(issues);
         throw new NotImplementedException();
     }
 
-    static Success<Empty> empty(Iterable<Issue> issues) {
+    static Success<Void> empty(Iterable<Issue> issues) {
         Objects.requireNonNull(issues);
         issues.forEach(Objects::requireNonNull);
         throw new NotImplementedException();
@@ -89,7 +89,7 @@ public interface Results {
         throw new NotImplementedException();
     }
 
-    static Result<Empty> ofRunnable(ThrowingRunnable runnable) {
+    static Result<Void> ofRunnable(ThrowingRunnable runnable) {
         Objects.requireNonNull(runnable);
         throw new NotImplementedException();
     }
@@ -166,7 +166,7 @@ public interface Results {
         throw new NotImplementedException();
     }
 
-    static Empty getOrEmpty(Result<Empty> result) {
+    static Void getOrEmpty(Result<Void> result) {
         Objects.requireNonNull(result);
         throw new NotImplementedException();
     }
