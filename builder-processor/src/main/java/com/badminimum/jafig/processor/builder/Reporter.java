@@ -1,4 +1,4 @@
-package com.badminimum.jafig.test.processor.builder;
+package com.badminimum.jafig.processor.builder;
 
 import javax.annotation.processing.Messager;
 import javax.lang.model.element.Element;
@@ -7,7 +7,7 @@ import javax.tools.Diagnostic;
 /**
  * Thin wrapper around {@link Messager} so the other classes don't depend on the javax.tools API.
  */
-public final class Reporter {
+final class Reporter {
     private final Messager messager;
 
     Reporter(Messager messager) {

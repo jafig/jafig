@@ -11,5 +11,12 @@ public @interface GenerateBuilder {
     BuilderType type() default BuilderType.SIMPLE;
 
     BuilderStyle style() default BuilderStyle.FLUENT;
+
+    /**
+     * Default behavior for properties whose {@code afterSet} is {@link AfterSet#INHERIT}.
+     */
+    AfterSet afterSet() default AfterSet.KEEP;
+
+    OptionalAs optionalAs() default OptionalAs.NULLABLE;
 }
 

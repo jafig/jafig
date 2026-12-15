@@ -1,4 +1,4 @@
-package com.badminimum.jafig.test.processor.builder;
+package com.badminimum.jafig.processor.builder;
 
 import java.util.List;
 

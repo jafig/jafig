@@ -1,13 +1,13 @@
-package com.badminimum.jafig.test.processor.builder;
+package com.badminimum.jafig.processor.builder;
 
 import com.badminimum.jafig.annotation.builder.BuilderType;
 
 import javax.lang.model.SourceVersion;
-import javax.lang.model.element.*;
-import javax.lang.model.type.DeclaredType;
+import javax.lang.model.element.ElementKind;
+import javax.lang.model.element.ExecutableElement;
+import javax.lang.model.element.Modifier;
+import javax.lang.model.element.TypeElement;
 import javax.lang.model.type.TypeKind;
-import javax.lang.model.type.TypeMirror;
-import javax.lang.model.util.ElementFilter;
 import javax.lang.model.util.Elements;
 import javax.lang.model.util.Types;
 import java.util.HashSet;
@@ -19,7 +19,7 @@ import java.util.stream.Collectors;
 /**
  * Phase 3: checks the contract and reports every problem it finds on the element it concerns.
  */
-public final class BuilderValidator {
+final class BuilderValidator {
     /**
      * Unordered required properties produce 2^n stage interfaces, so n is capped.
      */
@@ -49,7 +49,7 @@ public final class BuilderValidator {
             return false;
         }
         if ((target.getKind() == ElementKind.CLASS) && target.getModifiers().contains(Modifier.ABSTRACT)) {
-            this.reporter.error(target, "Abstract classes cannot be built. Use an interface with implementation()");
+            this.reporter.error(target, "Abstract classes cannot be built. Use an interface instead.");
             return false;
         }
 
@@ -59,7 +59,6 @@ public final class BuilderValidator {
         ok &= this.validateMethodNames(properties);
         ok &= this.validateInterfaceShape(spec, properties);
         ok &= this.validateUnorderedCount(spec, properties);
-        ok &= this.validateConstruction(spec);
         return ok;
     }
 
@@ -163,90 +162,6 @@ public final class BuilderValidator {
                     + stateful
                     + "). Give required properties a step or keep optional setters visible");
             return false;
-        }
-        return true;
-    }
-
-    /**
-     * Is there something we can call with the annotated properties, in declaration order?
-     */
-    private boolean validateConstruction(BuilderSpec spec) {
-        final TypeElement target = spec.target();
-        final TypeElement concrete;
-
-        if (target.getKind() == ElementKind.INTERFACE) {
-            final TypeMirror implementation = spec.implementation();
-            if (implementation == null) {
-                this.reporter.error(target, "Interfaces require GenerateBuilder.implementation()");
-                return false;
-            }
-            if (implementation.getKind() != TypeKind.DECLARED) {
-                this.reporter.error(target, "implementation() must be a class or record");
-                return false;
-            }
-            concrete = (TypeElement) ((DeclaredType) implementation).asElement();
-
-            if (((concrete.getKind() != ElementKind.CLASS) && (concrete.getKind() != ElementKind.RECORD)) || concrete
-                    .getModifiers()
-                    .contains(Modifier.ABSTRACT)) {
-                this.reporter.error(target, concrete.getSimpleName() + " must be a concrete class or record");
-                return false;
-            }
-            if (!concrete.getTypeParameters().isEmpty()) {
-                this.reporter.error(target, "Generic implementations are not supported yet");
-                return false;
-            }
-            if (!this.types.isAssignable(this.types.erasure(concrete.asType()), this.types.erasure(target.asType()))) {
-                this.reporter.error(target, concrete.getSimpleName() + " does not implement " + target.getSimpleName());
-                return false;
-            }
-        } else {
-            if (spec.implementation() != null) {
-                this.reporter.error(target, "implementation() is only valid on interfaces");
-                return false;
-            }
-            concrete = target;
-        }
-
-        final List<TypeMirror> wanted = spec.propertySpecs().stream().map(PropertySpec::mirror).toList();
-        final boolean samePackage = this.elements.getPackageOf(concrete).equals(this.elements.getPackageOf(target));
-
-        for (ExecutableElement constructor : ElementFilter.constructorsIn(concrete.getEnclosedElements())) {
-            if (!this.matches(constructor, wanted)) {
-                continue;
-            }
-            final Set<Modifier> modifiers = constructor.getModifiers();
-            final boolean accessible = !modifiers.contains(Modifier.PRIVATE) && (samePackage || modifiers.contains(
-                    Modifier.PUBLIC));
-            if (accessible) {
-                return true;
-            }
-            this.reporter.error(target,
-                    "The matching constructor of "
-                    + concrete.getSimpleName()
-                    + " is not accessible from the generated builder");
-            return false;
-        }
-
-        final String hint = (concrete.getKind() == ElementKind.RECORD)
-                ? " (for records every component must be annotated)"
-                : "";
-        this.reporter.error(target,
-                concrete.getSimpleName()
-                + " has no constructor matching the annotated properties in declaration order"
-                + hint);
-        return false;
-    }
-
-    private boolean matches(ExecutableElement constructor, List<TypeMirror> wanted) {
-        final List<? extends VariableElement> parameters = constructor.getParameters();
-        if (parameters.size() != wanted.size()) {
-            return false;
-        }
-        for (int i = 0; i < parameters.size(); i++) {
-            if (!this.types.isSameType(parameters.get(i).asType(), wanted.get(i))) {
-                return false;
-            }
         }
         return true;
     }

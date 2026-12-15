@@ -1,4 +1,4 @@
-package com.badminimum.jafig.test.processor.builder;
+package com.badminimum.jafig.processor.builder;
 
 import com.badminimum.jafig.annotation.builder.GenerateBuilder;
 import com.badminimum.jafig.annotation.builder.OptionalForBuild;
@@ -20,7 +20,7 @@ import java.util.stream.Collectors;
  * Two kinds of annotations exist: declaration annotations (read from the Element) and type-use
  * annotations such as JSpecify's {@code @Nullable} (read from the TypeMirror).
  */
-public final class AnnotationCopier {
+final class AnnotationCopier {
     // Annotations that must never be copied onto the generated builder.
     private static final Set<String> IGNORED = Set.of(GenerateBuilder.class.getCanonicalName(),
             RequiredForBuild.class.getCanonicalName(),

@@ -1,11 +1,11 @@
-package com.badminimum.jafig.test.processor.builder;
+package com.badminimum.jafig.processor.builder;
 
 import com.badminimum.jafig.annotation.builder.BuilderStyle;
 
 /**
  * Pure naming functions. No compiler API involved, so they are trivial to unit test.
  */
-public final class MethodNames {
+final class MethodNames {
     private MethodNames() {
     }
 

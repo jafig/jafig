@@ -1,7 +1,7 @@
-package com.badminimum.jafig.test.processor.builder;
+package com.badminimum.jafig.processor.builder;
 
-import com.badminimum.jafig.test.processor.builder.StagePlan.Stage;
-import com.badminimum.jafig.test.processor.builder.StagePlan.Transition;
+import com.badminimum.jafig.processor.builder.StagePlan.Stage;
+import com.badminimum.jafig.processor.builder.StagePlan.Transition;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -10,7 +10,7 @@ import java.util.List;
 /**
  * Pure planning logic, no compiler API. Decides which interfaces exist and where each method leads.
  */
-public final class StagePlanner {
+final class StagePlanner {
     static final String READY = "Ready";
 
     static String stepName(PropertySpec property) {

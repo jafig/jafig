@@ -1,4 +1,4 @@
-package com.badminimum.jafig.test.processor.builder;
+package com.badminimum.jafig.processor.builder;
 
 import com.badminimum.jafig.annotation.builder.GenerateBuilder;
 import com.google.auto.service.AutoService;

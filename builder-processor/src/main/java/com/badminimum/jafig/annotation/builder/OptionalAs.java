@@ -1,6 +1,6 @@
 package com.badminimum.jafig.annotation.builder;
 
-public enum UnwrapOptional {
+public enum OptionalAs {
     INHERIT,
     NULLABLE,
     OPTIONAL

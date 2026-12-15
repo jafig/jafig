@@ -1,7 +1,7 @@
-package com.badminimum.jafig.test.processor.builder;
+package com.badminimum.jafig.processor.builder;
 
-import com.badminimum.jafig.test.processor.builder.StagePlan.Stage;
-import com.badminimum.jafig.test.processor.builder.StagePlan.Transition;
+import com.badminimum.jafig.processor.builder.StagePlan.Stage;
+import com.badminimum.jafig.processor.builder.StagePlan.Transition;
 import com.palantir.javapoet.*;
 
 import javax.lang.model.element.Modifier;
@@ -68,13 +68,16 @@ final class BuilderGenerator {
                 .interfaceBuilder(builderSimpleName)
                 .addModifiers(Modifier.PUBLIC)
                 .addAnnotations(spec.classAnnotations()) // @NullMarked etc.
-                .addAnnotation(generatedAnnotation())
                 .addOriginatingElement(target)
                 .addJavadoc("Builder interfaces for {@link $T}.\n", targetName)
                 .addJavadoc(
                         "<p>\nThis interface is the entry point. Implement {@link $T} and return it as {@link $T}.\n",
                         handlerName,
                         builderName);
+        
+        if (!this.isJpms(target)) {
+            outer.addAnnotation(generatedAnnotation());
+        }
 
         // the generated types are only as visible as the type they build
         if (target.getModifiers().contains(Modifier.PUBLIC)) {
@@ -146,5 +149,9 @@ final class BuilderGenerator {
                     .build());
         }
         return handler.build();
+    }
+
+    private boolean isJpms(TypeElement target) {
+        return !this.elements.getModuleOf(target).isUnnamed();
     }
 }

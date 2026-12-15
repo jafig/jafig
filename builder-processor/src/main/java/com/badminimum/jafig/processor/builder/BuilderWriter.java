@@ -1,4 +1,4 @@
-package com.badminimum.jafig.test.processor.builder;
+package com.badminimum.jafig.processor.builder;
 
 import com.palantir.javapoet.JavaFile;
 
@@ -9,7 +9,7 @@ import java.io.IOException;
 /**
  * The only class that touches the {@link Filer}.
  */
-public final class BuilderWriter {
+final class BuilderWriter {
     private final Filer filer;
     private final Reporter reporter;
 
