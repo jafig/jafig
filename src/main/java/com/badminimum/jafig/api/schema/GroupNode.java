@@ -1,9 +1,9 @@
 package com.badminimum.jafig.api.schema;
 
 import com.badminimum.jafig.api.path.ListNodePath;
+import com.google.common.reflect.TypeToken;
 
 public sealed interface GroupNode extends NodeSchema permits GroupNode.List {
-
     /// ```yaml
     /// names: # <- This is the ListNode
     /// - ...
@@ -12,6 +12,9 @@ public sealed interface GroupNode extends NodeSchema permits GroupNode.List {
     non-sealed interface List extends GroupNode {
         @Override
         ListNodePath path();
+
+        @Override
+        TypeToken<List> selfTypeToken();
     }
 
     /// ```yaml
