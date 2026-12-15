@@ -11,6 +11,7 @@ import javax.lang.model.SourceVersion;
 import javax.lang.model.element.Element;
 import javax.lang.model.element.ElementKind;
 import javax.lang.model.element.TypeElement;
+import java.util.HashSet;
 import java.util.Set;
 
 /**
@@ -43,6 +44,8 @@ public class BuilderAnnotationProcessor extends AbstractProcessor {
 
     @Override
     public boolean process(Set<? extends TypeElement> annotations, RoundEnvironment roundEnv) {
+        // Two types must not generate the same file (a custom name() can easily collide)
+        final Set<String> generated = new HashSet<>();
         for (Element element : roundEnv.getElementsAnnotatedWith(GenerateBuilder.class)) {
             if (!(element instanceof TypeElement type) || !isSupportedKind(type.getKind())) {
                 this.reporter.error(element, "@GenerateBuilder is only supported on classes, records and interfaces");
@@ -51,6 +54,21 @@ public class BuilderAnnotationProcessor extends AbstractProcessor {
 
             final BuilderSpec spec = this.parser.parse(type);
             if ((spec == null) || !this.validator.validate(spec)) {
+                continue;
+            }
+
+            final String packageName = this.processingEnv
+                    .getElementUtils()
+                    .getPackageOf(type)
+                    .getQualifiedName()
+                    .toString();
+            if (!generated.add(packageName + '.' + spec.builderName())) {
+                this.reporter.error(type,
+                        "Another @GenerateBuilder in this compilation already generates '"
+                        + spec.builderName()
+                        + "' in package '"
+                        + packageName
+                        + "'. Use name() to pick a different one");
                 continue;
             }
 

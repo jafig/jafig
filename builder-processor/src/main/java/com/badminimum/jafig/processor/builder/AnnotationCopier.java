@@ -3,11 +3,10 @@ package com.badminimum.jafig.processor.builder;
 import com.badminimum.jafig.annotation.builder.GenerateBuilder;
 import com.badminimum.jafig.annotation.builder.OptionalForBuild;
 import com.badminimum.jafig.annotation.builder.RequiredForBuild;
-import com.palantir.javapoet.AnnotationSpec;
-import com.palantir.javapoet.TypeName;
+import com.palantir.javapoet.*;
 
 import javax.lang.model.element.*;
-import javax.lang.model.type.TypeMirror;
+import javax.lang.model.type.*;
 import javax.lang.model.util.ElementFilter;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Target;
@@ -77,10 +76,40 @@ final class AnnotationCopier {
         return result;
     }
 
-    // Top-level type-use annotations. Nested ones (List<@Nullable String>, arrays) are NOT handled:
-    // TypeName.get drops them, so that needs a custom recursive converter.
+    /**
+     * Recursive conversion from {@link TypeMirror} to {@link TypeName} that preserves type-use
+     * annotations at every level. JavaPoet's {@code TypeName.get} only handles the top-level position,
+     * so {@code JafigSerializer<@NonNull T>} would otherwise become {@code JafigSerializer<T>}.
+     */
     static TypeName annotatedTypeName(TypeMirror mirror) {
-        final TypeName base = TypeName.get(mirror);
+        final TypeName base = switch (mirror.getKind()) {
+            case DECLARED -> {
+                final DeclaredType declared = (DeclaredType) mirror;
+                final ClassName raw = ClassName.get((TypeElement) declared.asElement());
+                final List<? extends TypeMirror> args = declared.getTypeArguments();
+                if (args.isEmpty()) {
+                    yield raw;
+                }
+                final TypeName[] converted = args
+                        .stream()
+                        .map(AnnotationCopier::annotatedTypeName)
+                        .toArray(TypeName[]::new);
+                yield ParameterizedTypeName.get(raw, converted);
+            }
+            case ARRAY -> ArrayTypeName.of(annotatedTypeName(((ArrayType) mirror).getComponentType()));
+            case TYPEVAR -> TypeVariableName.get(((TypeVariable) mirror).asElement().getSimpleName().toString());
+            case WILDCARD -> {
+                final WildcardType wildcard = (WildcardType) mirror;
+                if (wildcard.getExtendsBound() != null) {
+                    yield WildcardTypeName.subtypeOf(annotatedTypeName(wildcard.getExtendsBound()));
+                }
+                if (wildcard.getSuperBound() != null) {
+                    yield WildcardTypeName.supertypeOf(annotatedTypeName(wildcard.getSuperBound()));
+                }
+                yield WildcardTypeName.subtypeOf(ClassName.get(Object.class));
+            }
+            default -> TypeName.get(mirror);
+        };
         final List<AnnotationSpec> typeUse = mirror
                 .getAnnotationMirrors()
                 .stream()
@@ -88,6 +117,47 @@ final class AnnotationCopier {
                 .map(AnnotationSpec::get)
                 .toList();
         return typeUse.isEmpty() ? base : base.annotated(typeUse);
+    }
+
+    /**
+     * Type variable declaration preserving annotated bounds. {@code TypeVariableName.get(TypeParameterElement)}
+     * calls {@code TypeName.get(bound)}, which drops {@code @Nullable} on e.g. {@code T extends @Nullable Object}.
+     * Under {@code @NullMarked} that changes the meaning from "nullable" to "non-null", so we can't use it.
+     */
+    static TypeVariableName typeVariableName(TypeParameterElement parameter) {
+        final String name = parameter.getSimpleName().toString();
+        final List<TypeName> bounds = parameter
+                .getBounds()
+                .stream()
+                .filter(bound -> !isPlainObjectBound(bound))
+                .map(AnnotationCopier::annotatedTypeName)
+                .toList();
+        if (bounds.isEmpty()) {
+            return TypeVariableName.get(name);
+        }
+        return TypeVariableName.get(name, bounds.toArray(new TypeName[0]));
+    }
+
+    /**
+     * True for an unannotated {@code java.lang.Object} bound, which is what the compiler reports for an
+     * implicit bound (e.g. {@code <T>}). Skipping it lets the generated declaration rely on the same
+     * nullness context the target did, instead of emitting a redundant explicit {@code extends Object}.
+     */
+    private static boolean isPlainObjectBound(TypeMirror bound) {
+        if (bound.getKind() != TypeKind.DECLARED) {
+            return false;
+        }
+        final DeclaredType declared = (DeclaredType) bound;
+        if (!declared.getTypeArguments().isEmpty()) {
+            return false;
+        }
+        if (!(declared.asElement() instanceof TypeElement element)) {
+            return false;
+        }
+        if (!element.getQualifiedName().contentEquals("java.lang.Object")) {
+            return false;
+        }
+        return declared.getAnnotationMirrors().stream().noneMatch(AnnotationCopier::isCopyable);
     }
 
     static List<AnnotationSpec> declarationAnnotations(List<? extends AnnotationMirror> mirrors, TypeMirror type,

@@ -9,12 +9,14 @@ import javax.lang.model.element.TypeElement;
 import javax.lang.model.type.DeclaredType;
 import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
+import java.util.List;
 import java.util.Optional;
 
 /**
  * Resolves how Optional properties should appear on builder setter parameters.
  */
 final class OptionalParameter {
+    private static final ClassName JSPECIFY_NONNULL = ClassName.get("org.jspecify.annotations", "NonNull");
     private static final ClassName JSPECIFY_NULLABLE = ClassName.get("org.jspecify.annotations", "Nullable");
     private static final String OPTIONAL_FQN = "java.util.Optional";
 
@@ -29,9 +31,6 @@ final class OptionalParameter {
         return (element instanceof TypeElement te) && te.getQualifiedName().contentEquals(OPTIONAL_FQN);
     }
 
-    /**
-     * @return the type argument of {@code Optional<X>}, or empty if not an Optional
-     */
     static Optional<TypeMirror> typeArgument(TypeMirror optionalMirror) {
         if (!isJavaUtilOptional(optionalMirror)) {
             return Optional.empty();
@@ -52,14 +51,24 @@ final class OptionalParameter {
             return annotatedDeclared;
         }
         return typeArgument(declared).map(arg -> {
-            final TypeName unwrapped = AnnotationCopier.annotatedTypeName(arg);
+            TypeName unwrapped = AnnotationCopier.annotatedTypeName(arg);
+            // The parameter itself is nullable; a conflicting @NonNull on the outer position would be wrong
+            unwrapped = withoutOuterNonNull(unwrapped);
             final AnnotationSpec nullable = AnnotationSpec.builder(JSPECIFY_NULLABLE).build();
-            // Avoid stacking @Nullable if the type argument already carries one.
             final boolean alreadyNullable = unwrapped
                     .annotations()
                     .stream()
                     .anyMatch(a -> a.type().equals(JSPECIFY_NULLABLE));
             return alreadyNullable ? unwrapped : unwrapped.annotated(nullable);
         }).orElse(annotatedDeclared);
+    }
+
+    private static TypeName withoutOuterNonNull(TypeName type) {
+        final List<AnnotationSpec> annotations = type.annotations();
+        if (annotations.stream().noneMatch(a -> a.type().equals(JSPECIFY_NONNULL))) {
+            return type;
+        }
+        final List<AnnotationSpec> kept = annotations.stream().filter(a -> !a.type().equals(JSPECIFY_NONNULL)).toList();
+        return type.withoutAnnotations().annotated(kept);
     }
 }

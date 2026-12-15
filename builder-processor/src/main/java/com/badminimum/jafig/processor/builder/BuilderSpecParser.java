@@ -3,12 +3,15 @@ package com.badminimum.jafig.processor.builder;
 import com.badminimum.jafig.annotation.builder.*;
 import com.palantir.javapoet.AnnotationSpec;
 import com.palantir.javapoet.TypeName;
+import com.palantir.javapoet.TypeVariableName;
 
 import javax.lang.model.element.*;
 import javax.lang.model.type.TypeMirror;
 import javax.lang.model.util.ElementFilter;
 import java.lang.annotation.ElementType;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Deque;
 import java.util.List;
 
 /**
@@ -20,6 +23,19 @@ final class BuilderSpecParser {
 
     BuilderSpecParser(Reporter reporter) {
         this.reporter = reporter;
+    }
+
+    /**
+     * {@code Person} -> {@code PersonBuilder}, nested {@code Outer.Inner} -> {@code OuterInnerBuilder}.
+     */
+    private static String defaultBuilderName(TypeElement type) {
+        final Deque<String> names = new ArrayDeque<>();
+        Element current = type;
+        while (current instanceof TypeElement typeElement) {
+            names.addFirst(typeElement.getSimpleName().toString());
+            current = typeElement.getEnclosingElement();
+        }
+        return String.join("", names) + "Builder";
     }
 
     /**
@@ -53,7 +69,22 @@ final class BuilderSpecParser {
                 type.asType(),
                 ElementType.TYPE);
 
-        return new BuilderSpec(type, gen.type(), gen.style(), classAnnotations, List.copyOf(properties));
+        // declared type parameters of the target, bounds included (e.g. T extends Comparable<T>)
+        final List<TypeVariableName> typeVariables = type
+                .getTypeParameters()
+                .stream()
+                .map(AnnotationCopier::typeVariableName)
+                .toList();
+
+        final String builderName = gen.name().isEmpty() ? defaultBuilderName(type) : gen.name();
+
+        return new BuilderSpec(type,
+                builderName,
+                gen.type(),
+                gen.style(),
+                classAnnotations,
+                typeVariables,
+                List.copyOf(properties));
     }
 
     private PropertySpec toProperty(TypeElement owner, Element source, GenerateBuilder gen, RequiredForBuild required,

@@ -3,10 +3,7 @@ package com.badminimum.jafig.processor.builder;
 import com.badminimum.jafig.annotation.builder.BuilderType;
 
 import javax.lang.model.SourceVersion;
-import javax.lang.model.element.ElementKind;
-import javax.lang.model.element.ExecutableElement;
-import javax.lang.model.element.Modifier;
-import javax.lang.model.element.TypeElement;
+import javax.lang.model.element.*;
 import javax.lang.model.type.TypeKind;
 import javax.lang.model.util.Elements;
 import javax.lang.model.util.Types;
@@ -40,10 +37,6 @@ final class BuilderValidator {
         final List<PropertySpec> properties = spec.propertySpecs();
 
         // Structural limits that make everything else meaningless: stop early.
-        if (!target.getTypeParameters().isEmpty()) {
-            this.reporter.error(target, "Generic types are not supported yet");
-            return false;
-        }
         if (target.getModifiers().contains(Modifier.PRIVATE)) {
             this.reporter.error(target, "Private types cannot get a generated builder");
             return false;
@@ -59,6 +52,11 @@ final class BuilderValidator {
         ok &= this.validateMethodNames(properties);
         ok &= this.validateInterfaceShape(spec, properties);
         ok &= this.validateUnorderedCount(spec, properties);
+        ok &= this.validateBuilderName(spec);
+        if (ok) {
+            // needs a valid spec, because it runs the planner
+            ok = this.validateNameCollisions(spec);
+        }
         return ok;
     }
 
@@ -134,16 +132,56 @@ final class BuilderValidator {
         }
         boolean ok = true;
         for (PropertySpec property : properties) {
-            if ((property.source() instanceof ExecutableElement method) && (!method.getParameters().isEmpty() || (method
-                                                                                                                          .getReturnType()
-                                                                                                                          .getKind()
-                                                                                                                  == TypeKind.VOID))) {
+            if (!(property.source() instanceof ExecutableElement method)) {
+                continue;
+            }
+            if (!method.getParameters().isEmpty() || (method.getReturnType().getKind() == TypeKind.VOID)) {
                 this.reporter.error(property.source(),
                         "Annotated interface methods must have no parameters and a non-void return type");
+                ok = false;
+            } else if (!method.getTypeParameters().isEmpty()) {
+                // <X> X value() has no counterpart on the builder: its type variable would have to be fixed
+                this.reporter.error(property.source(), "Generic methods are not supported as builder properties");
                 ok = false;
             }
         }
         return ok;
+    }
+
+    private boolean validateBuilderName(BuilderSpec spec) {
+        final String name = spec.builderName();
+        if (!SourceVersion.isIdentifier(name) || SourceVersion.isKeyword(name)) {
+            this.reporter.error(spec.target(), '\'' + name + "' is not a valid builder name");
+            return false;
+        }
+        // the builder is generated into the same package, so it would overwrite the type it builds
+        if ((spec.target().getNestingKind() == NestingKind.TOP_LEVEL) && name.contentEquals(spec
+                .target()
+                .getSimpleName())) {
+            this.reporter.error(spec.target(), "The builder name must differ from the name of the built type");
+            return false;
+        }
+        return true;
+    }
+
+    /**
+     * A nested interface cannot share its simple name with the enclosing one.
+     */
+    private boolean validateNameCollisions(BuilderSpec spec) {
+        final StagePlan plan = new StagePlanner().plan(spec.propertySpecs());
+        final Set<String> nested = plan
+                .stages()
+                .stream()
+                .map(StagePlan.Stage::name)
+                .filter(stageName -> !stageName.equals(plan.entry())) // the entry stage is the builder itself
+                .collect(Collectors.toCollection(HashSet::new));
+        nested.add("Handler");
+        if (nested.contains(spec.builderName())) {
+            this.reporter.error(spec.target(),
+                    '\'' + spec.builderName() + "' clashes with a nested interface of the generated builder");
+            return false;
+        }
+        return true;
     }
 
     private boolean validateUnorderedCount(BuilderSpec spec, List<PropertySpec> properties) {

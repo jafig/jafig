@@ -8,6 +8,8 @@ import java.lang.annotation.Target;
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.SOURCE)
 public @interface GenerateBuilder {
+    String name() default "";
+
     BuilderType type() default BuilderType.SIMPLE;
 
     BuilderStyle style() default BuilderStyle.FLUENT;
