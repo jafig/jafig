@@ -1,5 +1,5 @@
 package com.badminimum.jafig.api.result;
 
-public enum Unit {
+public enum Empty {
     INSTANCE
 }

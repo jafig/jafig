@@ -1,4 +1,4 @@
-package com.badminimum.jafig.api.result;
+package com.badminimum.jafig.api.result.function;
 
 @FunctionalInterface
 public interface ThrowingSupplier<T> {

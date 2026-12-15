@@ -1,4 +1,4 @@
-package com.badminimum.jafig.api.result;
+package com.badminimum.jafig.api.result.function;
 
 import java.util.Objects;
 import java.util.function.Function;

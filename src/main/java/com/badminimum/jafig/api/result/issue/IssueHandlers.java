@@ -1,7 +1,6 @@
-package com.badminimum.jafig.api.failure;
+package com.badminimum.jafig.api.result.issue;
 
 import com.badminimum.jafig.api.exception.JafigException;
-import com.badminimum.jafig.api.result.Issue;
 import org.jspecify.annotations.NullMarked;
 
 import java.util.Optional;
