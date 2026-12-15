@@ -1,11 +1,11 @@
 package com.badminimum.jafig.impl.node;
 
 import com.badminimum.jafig.api.path.NodePath;
+import com.badminimum.jafig.api.schema.NodeSchema;
 import org.jspecify.annotations.NullMarked;
-import org.w3c.dom.Node;
 
 @NullMarked
-public abstract non-sealed class AbstractNode implements Node {
+public abstract non-sealed class AbstractNode implements NodeSchema {
     protected final NodePath nodePath;
 
     public AbstractNode(NodePath nodePath) {

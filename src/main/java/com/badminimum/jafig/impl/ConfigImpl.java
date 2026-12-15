@@ -2,39 +2,38 @@ package com.badminimum.jafig.impl;
 
 import com.badminimum.jafig.api.Config;
 import com.badminimum.jafig.api.ValueNode;
-import com.badminimum.jafig.api.edit.EditResult;
 import com.badminimum.jafig.api.edit.EditTransaction;
 import com.badminimum.jafig.api.exception.TypeException;
 import com.badminimum.jafig.api.path.NodePath;
 import com.badminimum.jafig.api.path.TypedNodePath;
+import com.badminimum.jafig.api.result.Result;
+import com.badminimum.jafig.api.schema.NodeSchema;
 import com.google.common.collect.ImmutableMap;
-import org.w3c.dom.Node;
 
 import java.util.Optional;
 import java.util.function.Consumer;
 
-@SuppressWarnings("ClassCanBeRecord")
-public class ConfigImpl implements Config {
-    private final ImmutableMap<NodePath, Node> nodes;
+public abstract class ConfigImpl implements Config {
+    private final ImmutableMap<NodePath, NodeSchema> structure;
 
-    public ConfigImpl(ImmutableMap<NodePath, Node> nodes) {
-        this.nodes = nodes;
+    public ConfigImpl(ImmutableMap<NodePath, NodeSchema> structure) {
+        this.structure = structure;
     }
 
     @Override
-    public Optional<Node> node(NodePath nodePath) {
-        final Node node = this.nodes.get(nodePath);
+    public Optional<NodeSchema> node(NodePath nodePath) {
+        final NodeSchema node = this.structure.get(nodePath);
         return Optional.ofNullable(node);
     }
 
     @Override
-    public ImmutableMap<NodePath, Node> nodes() {
-        return this.nodes;
+    public ImmutableMap<NodePath, NodeSchema> structure() {
+        return this.structure;
     }
 
     @Override
     public <T> Optional<ValueNode<T>> node(TypedNodePath<T> typedNodePath) {
-        return this.node((NodePath) typedNodePath).map((Node node) -> {
+        return this.node((NodePath) typedNodePath).map((NodeSchema node) -> {
             if (!(node instanceof ValueNode<?> value)) {
                 throw TypeException.NOT_RIGHT_NODE_KIND(ValueNode.class, node.getClass());
             }
@@ -52,12 +51,12 @@ public class ConfigImpl implements Config {
     }
 
     @Override
-    public Config edit(Consumer<EditTransaction> transactionConsumer) {
+    public Result<Config> edit(Consumer<EditTransaction> transactionConsumer) {
         return null;
     }
 
     @Override
-    public EditResult tryEdit(Consumer<EditTransaction> transaction) {
+    public Result<Config> tryEdit(Consumer<EditTransaction> transaction) {
         return null;
     }
 }

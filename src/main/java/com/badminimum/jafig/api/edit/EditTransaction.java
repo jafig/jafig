@@ -3,9 +3,9 @@ package com.badminimum.jafig.api.edit;
 import com.badminimum.jafig.api.ValueNode;
 import com.badminimum.jafig.api.path.NodePath;
 import com.badminimum.jafig.api.path.TypedNodePath;
+import com.badminimum.jafig.api.schema.NodeSchema;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
-import org.w3c.dom.Node;
 
 import java.util.function.Function;
 
@@ -17,17 +17,17 @@ public interface EditTransaction {
         return this.set(node.path(), value);
     }
 
-    EditTransaction put(Node node);
+    EditTransaction put(NodeSchema node);
 
     EditTransaction remove(NodePath path);
 
-    default EditTransaction remove(Node node) {
+    default EditTransaction remove(NodeSchema node) {
         return this.remove(node.path());
     }
 
     EditTransaction move(NodePath from, NodePath to);
 
-    default EditTransaction move(Node from, Node to) {
+    default EditTransaction move(NodeSchema from, NodeSchema to) {
         return this.move(from.path(), to.path());
     }
 
