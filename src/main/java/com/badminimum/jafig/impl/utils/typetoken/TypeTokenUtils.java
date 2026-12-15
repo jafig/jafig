@@ -1,45 +1,26 @@
 package com.badminimum.jafig.impl.utils.typetoken;
 
-import com.badminimum.jafig.api.exception.TypeException;
+import com.badminimum.jafig.api.result.Result;
+import com.badminimum.jafig.api.result.Results;
+import com.badminimum.jafig.api.result.issue.Issue;
+import com.google.common.collect.ImmutableList;
 import com.google.common.reflect.TypeToken;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 import java.lang.reflect.Type;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.Objects;
+import java.lang.reflect.TypeVariable;
 
-@SuppressWarnings({"unused", "BooleanMethodIsAlwaysInverted"})
 @NullMarked
 public final class TypeTokenUtils {
     private TypeTokenUtils() {
     }
 
-    public static <T> TypeToken<T> getSimpleOrThrow(Class<T> simpleType) {
-        final var typeToken = TypeToken.of(simpleType);
-
-        throwIfNotSimple(simpleType, typeToken);
-
-        return typeToken;
-    }
-
-    public static void throwIfNotSimple(Class<?> simpleType, TypeToken<?> typeToken) {
-        Objects.requireNonNull(simpleType);
-        Objects.requireNonNull(typeToken);
-
-        if (TypeTokenUtils.isSimpleTypeToken(typeToken)) {
-            return;
-        }
-
-        throw TypeException.CLASS_USED_IN_PLACE_OF_TYPETOKEN(simpleType);
-    }
-
+    /**
+     * Checks whether {@code typeToken} represents a non-generic class (or array of non-generic classes).
+     */
     public static boolean isSimpleTypeToken(TypeToken<?> typeToken) {
-        Objects.requireNonNull(typeToken);
-
         final Type type = typeToken.getType();
-
         if (!(type instanceof Class<?> clazz)) {
             return false;
         }
@@ -52,45 +33,63 @@ public final class TypeTokenUtils {
         return leafType.getTypeParameters().length == 0;
     }
 
-    public static <T> boolean hasCorrectType(T value, TypeToken<?> typeToken) {
-        Objects.requireNonNull(value);
-        Objects.requireNonNull(typeToken);
-
-        return TypeTokenTypeComparer.hasCorrectType(value, typeToken);
-    }
-
-    public static boolean matches(TypeToken<?> typeTokenOne, TypeToken<?> typeTokenTwo) {
-        Objects.requireNonNull(typeTokenOne);
-        Objects.requireNonNull(typeTokenTwo);
-
-        return typeTokenOne.equals(typeTokenTwo);
-    }
-
-    public static <T> boolean matchingClass(Class<T> targetType, TypeToken<?> typeToken, Class<?> type) {
-        Objects.requireNonNull(targetType);
-        Objects.requireNonNull(typeToken);
-        Objects.requireNonNull(type);
-
-        return matchingClass(targetType, typeToken.getRawType(), type);
-    }
-
-    public static <T> boolean matchingClass(Class<T> targetType, Class<?> typeTokenRawType, Class<?> type) {
-        Objects.requireNonNull(targetType);
-        Objects.requireNonNull(typeTokenRawType);
-        Objects.requireNonNull(type);
-
-        return typeTokenRawType.isAssignableFrom(type)
-               && targetType.isAssignableFrom(type)
-               && targetType.isAssignableFrom(typeTokenRawType);
-    }
-
-    public static List<TypeToken<?>> generics(TypeToken<?> typeToken) {
-        Objects.requireNonNull(typeToken);
-
-        final List<TypeToken<?>> generics = new ArrayList<>();
-        for (var typeParameter : typeToken.getRawType().getTypeParameters()) {
-            generics.add(typeToken.resolveType(typeParameter));
+    /**
+     * Ensures {@code typeToken} is a simple type token (guarding against raw generic classes
+     * passed where a parameterized {@link TypeToken} is expected).
+     */
+    public static Result<TypeToken<?>> ensureSimpleTypeToken(Class<?> sourceClass, TypeToken<?> typeToken) {
+        if (isSimpleTypeToken(typeToken)) {
+            return Results.success(typeToken);
         }
-        return Collections.unmodifiableList(generics);
+
+        final Issue issue = Issue
+                .builder()
+                .phase(Issue.Phase.VALIDATION)
+                .kind(new Issue.Kind.TypeMismatch(TypeToken.of(sourceClass)))
+                .severity(Issue.Severity.ERROR)
+                .nodePath(null)
+                .formattedMessage("Class "
+                                  + sourceClass.getName()
+                                  + " was used in place of a parameterized TypeToken for "
+                                  + typeToken)
+                .input(typeToken)
+                .location(null)
+                .cause(null)
+                .build();
+
+        return Results.failure(issue);
+    }
+
+    /**
+     * Validates that {@code value} conforms to {@code typeToken}.
+     */
+    public static Result<Boolean> validateType(@Nullable Object value, TypeToken<?> typeToken) {
+        return TypeTokenTypeComparer.checkType(value, typeToken);
+    }
+
+    /**
+     * Checks whether {@code candidate} is assignable to both {@code rawType} and {@code requiredSupertype},
+     * while {@code rawType} is itself a subtype of {@code requiredSupertype}.
+     */
+    public static boolean isAssignableWithin(Class<?> requiredSupertype, Class<?> rawType, Class<?> candidate) {
+        return requiredSupertype.isAssignableFrom(rawType)
+               && requiredSupertype.isAssignableFrom(candidate)
+               && rawType.isAssignableFrom(candidate);
+    }
+
+    /**
+     * Resolves all declared type parameters of {@code typeToken}'s raw type into concrete {@link TypeToken}s.
+     */
+    @SuppressWarnings("IncorrectFormatting")
+    public static Result<ImmutableList<TypeToken<?>>> resolveTypeArguments(TypeToken<?> typeToken) {
+        return Results.ofSupplier(() -> {
+            final TypeVariable<?>[] typeParameters = typeToken.getRawType().getTypeParameters();
+            final ImmutableList.Builder<TypeToken<?>> builder =
+                    ImmutableList.builderWithExpectedSize(typeParameters.length);
+            for (TypeVariable<?> typeParameter : typeParameters) {
+                builder.add(typeToken.resolveType(typeParameter));
+            }
+            return builder.build();
+        });
     }
 }

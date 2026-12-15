@@ -139,7 +139,7 @@ public interface Validators {
         };
     }
 
-    static <T extends @Nullable Object> Validator<T @Nullable []> notEmptyArray() {
+    static <T extends @Nullable Object> Validator<@Nullable T @Nullable []> notEmptyArray() {
         return (ValidationContext<T @Nullable []> ctx) -> {
             final var value = ctx.value();
 
