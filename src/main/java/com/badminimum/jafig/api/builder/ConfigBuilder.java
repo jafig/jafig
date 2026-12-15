@@ -24,9 +24,9 @@ public interface ConfigBuilder<C extends Config<C>, B extends ConfigBuilder<C, B
         throw new NotImplementedException();
     }
 
-    B validationFailureHandler(IssueHandler handler);
+    B validationIssueHandler(IssueHandler handler);
 
-    B serializationFailureHandler(IssueHandler handler);
+    B serializationIssueHandler(IssueHandler handler);
 
     B serializers(Collection<JafigSerializer<?>> serializers);
 

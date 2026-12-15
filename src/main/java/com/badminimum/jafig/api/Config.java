@@ -1,23 +1,20 @@
 package com.badminimum.jafig.api;
 
 import com.badminimum.jafig.api.edit.EditTransaction;
-import com.badminimum.jafig.api.path.NodePath;
-import com.badminimum.jafig.api.path.TypedNodePath;
+import com.badminimum.jafig.api.path.SchemaNodePath;
 import com.badminimum.jafig.api.result.Result;
 import com.badminimum.jafig.api.schema.ConfigSchema;
 import com.badminimum.jafig.api.schema.NodeSchema;
+import org.jspecify.annotations.NullMarked;
 
 import java.util.function.Consumer;
 
-public interface Config<C extends Config> extends ConfigSchema {
+@NullMarked
+public interface Config<C extends Config<C>> extends ConfigSchema {
     @Override
     ConfigSettings settings();
 
-    Result<NodeSchema> node(NodePath nodePath);
-
-    <T> Result<ValueNode<T>> node(TypedNodePath<T> typedNodePath);
-
-    <T> Result<T> get(TypedNodePath<T> typedNodePath);
+    <N extends NodeSchema> Result<N> node(SchemaNodePath<N> path);
 
     Result<C> edit(Consumer<EditTransaction> transaction);
 
@@ -29,5 +26,7 @@ public interface Config<C extends Config> extends ConfigSchema {
     interface Persistent extends Config<Persistent> {
         @Override
         ConfigSettings.Persistent settings();
+
+        Result<Void> save();
     }
 }
