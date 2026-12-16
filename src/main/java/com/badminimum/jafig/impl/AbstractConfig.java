@@ -4,7 +4,6 @@ import com.badminimum.jafig.api.Config;
 import com.badminimum.jafig.api.ConfigSettings;
 import com.badminimum.jafig.api.edit.EditTransaction;
 import com.badminimum.jafig.api.exception.NotImplementedException;
-import com.badminimum.jafig.api.path.NodePath;
 import com.badminimum.jafig.api.path.SchemaNodePath;
 import com.badminimum.jafig.api.result.Result;
 import com.badminimum.jafig.api.result.Results;
@@ -19,7 +18,8 @@ import java.util.function.Consumer;
 public abstract class AbstractConfig<C extends Config<C>, CS extends ConfigSettings>
         extends AbstractConfigSchema<CS>
         implements Config<C> {
-    protected AbstractConfig( ImmutableMap<NodePath, ? extends NodeSchema> structure , CS settings ) {
+    protected AbstractConfig(
+            ImmutableMap<SchemaNodePath<? extends NodeSchema>, ? extends NodeSchema> structure , CS settings ) {
         super( structure , settings );
     }
 
