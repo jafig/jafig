@@ -8,7 +8,7 @@ import org.jspecify.annotations.NullMarked;
 public class StructuralNodePathImpl
         extends AbstractNodePath
         implements StructuralNodePath {
-    public StructuralNodePathImpl( ImmutableList<String> keys ) {
+    public StructuralNodePathImpl( ImmutableList<Element<?>> keys ) {
         super( keys );
     }
 }
