@@ -5,8 +5,10 @@ import com.google.common.collect.ImmutableList;
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked
-public class StructuralNodePathImpl extends AbstractNodePath implements StructuralNodePath {
-    public StructuralNodePathImpl(ImmutableList<String> keys) {
-        super(keys);
+public class StructuralNodePathImpl
+        extends AbstractNodePath
+        implements StructuralNodePath {
+    public StructuralNodePathImpl( ImmutableList<String> keys ) {
+        super( keys );
     }
 }

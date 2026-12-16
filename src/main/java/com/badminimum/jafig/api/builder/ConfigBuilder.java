@@ -8,7 +8,6 @@ import com.badminimum.jafig.api.serialization.JafigSerializer;
 import com.badminimum.jafig.api.storage.ConfigReader;
 import com.badminimum.jafig.api.storage.ConfigStore;
 import com.badminimum.jafig.api.storage.ConfigWriter;
-
 import java.util.Collection;
 
 public interface ConfigBuilder<C extends Config<C>, B extends ConfigBuilder<C, B>> {
@@ -16,30 +15,29 @@ public interface ConfigBuilder<C extends Config<C>, B extends ConfigBuilder<C, B
         throw new NotImplementedException();
     }
 
-    static Persistent persistent(ConfigStore store) {
+    static Persistent persistent( ConfigStore store ) {
         throw new NotImplementedException();
     }
 
-    static Persistent persistent(ConfigWriter writer, ConfigReader reader) {
+    static Persistent persistent( ConfigWriter writer , ConfigReader reader ) {
         throw new NotImplementedException();
     }
 
-    B validationIssueHandler(IssueHandler handler);
+    B validationIssueHandler( IssueHandler handler );
 
-    B serializationIssueHandler(IssueHandler handler);
+    B serializationIssueHandler( IssueHandler handler );
 
-    B serializers(Collection<JafigSerializer<?>> serializers);
+    B serializers( Collection<JafigSerializer<?>> serializers );
 
-    B serializers(JafigSerializer<?>... serializers);
+    B serializers( JafigSerializer<?>... serializers );
 
-    B serializer(JafigSerializer<?> serializer);
+    B serializer( JafigSerializer<?> serializer );
 
     Result<C> build();
 
-    interface InMemory extends ConfigBuilder<Config.InMemory, InMemory> {
-    }
+    interface InMemory
+            extends ConfigBuilder<Config.InMemory, InMemory> {}
 
-    interface Persistent extends ConfigBuilder<Config.Persistent, Persistent> {
-    }
+    interface Persistent
+            extends ConfigBuilder<Config.Persistent, Persistent> {}
 }
-

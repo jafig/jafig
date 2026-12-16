@@ -3,50 +3,53 @@ package com.badminimum.jafig.api.exception;
 import com.badminimum.jafig.api.schema.NodeSchema;
 import com.google.common.reflect.TypeToken;
 import org.jspecify.annotations.NullMarked;
-
 import java.util.Objects;
 
 @SuppressWarnings("unused")
 @NullMarked
-public class TypeException extends JafigException.Unchecked {
-    public TypeException(String message, Object... args) {
-        super(String.format(Objects.requireNonNull(message), Objects.requireNonNull(args)));
+public class TypeException
+        extends JafigException.Unchecked {
+    public TypeException( String message , Object... args ) {
+        super( String.format( Objects.requireNonNull( message ) , Objects.requireNonNull( args ) ) );
     }
 
-    public static TypeException CLASS_USED_IN_PLACE_OF_TYPETOKEN(TypeToken<?> complex, Class<?> simple) {
-        Objects.requireNonNull(complex);
-        Objects.requireNonNull(simple);
+    public static TypeException CLASS_USED_IN_PLACE_OF_TYPETOKEN( TypeToken<?> complex , Class<?> simple ) {
+        Objects.requireNonNull( complex );
+        Objects.requireNonNull( simple );
 
         return new TypeException(
-                "Type safety violation: Cannot use simple Class (%s) to evaluate complex TypeToken (%s).",
-                simple.getSimpleName(),
-                complex.toString());
+                "Type safety violation: Cannot use simple Class (%s) to evaluate complex TypeToken (%s)." ,
+                simple.getSimpleName() , complex.toString()
+        );
     }
 
-    public static TypeException CLASS_USED_IN_PLACE_OF_TYPETOKEN(Class<?> simple) {
-        Objects.requireNonNull(simple);
+    public static TypeException CLASS_USED_IN_PLACE_OF_TYPETOKEN( Class<?> simple ) {
+        Objects.requireNonNull( simple );
 
         return new TypeException(
-                "Type safety violation: Simple Class (%s) cannot be used where a complex TypeToken is required.",
-                simple.getSimpleName());
+                "Type safety violation: Simple Class (%s) cannot be used where a complex TypeToken is required." ,
+                simple.getSimpleName()
+        );
     }
 
-    public static TypeException TYPES_DO_NOT_MATCH(TypeToken<?> expected, TypeToken<?> received) {
-        Objects.requireNonNull(expected);
-        Objects.requireNonNull(received);
+    public static TypeException TYPES_DO_NOT_MATCH( TypeToken<?> expected , TypeToken<?> received ) {
+        Objects.requireNonNull( expected );
+        Objects.requireNonNull( received );
 
-        return new TypeException("Type safety violation: Incompatible types. Expected %s but received %s.",
-                expected.toString(),
-                received.toString());
+        return new TypeException(
+                "Type safety violation: Incompatible types. Expected %s but received %s." , expected.toString() ,
+                received.toString()
+        );
     }
 
-    public static <E extends NodeSchema, R extends NodeSchema> TypeException NOT_RIGHT_NODE_KIND(Class<E> expected,
-            Class<R> received) {
-        Objects.requireNonNull(expected);
-        Objects.requireNonNull(received);
+    public static <E extends NodeSchema, R extends NodeSchema> TypeException NOT_RIGHT_NODE_KIND(
+            Class<E> expected , Class<R> received ) {
+        Objects.requireNonNull( expected );
+        Objects.requireNonNull( received );
 
-        return new TypeException("Type safety violation: Not right node kind. Expected %s but received %s.",
-                expected.getSimpleName(),
-                received.getSimpleName());
+        return new TypeException(
+                "Type safety violation: Not right node kind. Expected %s but received %s." , expected.getSimpleName() ,
+                received.getSimpleName()
+        );
     }
 }

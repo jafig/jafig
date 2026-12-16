@@ -7,17 +7,20 @@ import com.google.common.reflect.TypeToken;
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked
-public abstract sealed class AbstractGroupNode<P extends NodePath> extends AbstractNodeSchema<P>
+public abstract sealed class AbstractGroupNode<P extends NodePath>
+        extends AbstractNodeSchema<P>
         permits AbstractGroupNode.ListImpl {
-    protected AbstractGroupNode(P path) {
-        super(path);
+    protected AbstractGroupNode( P path ) {
+        super( path );
     }
 
-    static final class ListImpl extends AbstractGroupNode<ListNodePath> implements GroupNode.List {
-        private final TypeToken<List> selfTypeToken = TypeToken.of(List.class);
+    static final class ListImpl
+            extends AbstractGroupNode<ListNodePath>
+            implements GroupNode.List {
+        private final TypeToken<List> selfTypeToken = TypeToken.of( List.class );
 
-        private ListImpl(ListNodePath path) {
-            super(path);
+        private ListImpl( ListNodePath path ) {
+            super( path );
         }
 
         @Override

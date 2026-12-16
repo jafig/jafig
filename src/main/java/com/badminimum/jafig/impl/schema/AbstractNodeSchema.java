@@ -6,12 +6,13 @@ import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 @NullMarked
-public abstract sealed class AbstractNodeSchema<P extends NodePath> implements NodeSchema
+public abstract sealed class AbstractNodeSchema<P extends NodePath>
+        implements NodeSchema
         permits AbstractValueNodeSchema, AbstractGroupNode {
     protected final P path;
     private @Nullable String toString;
 
-    protected AbstractNodeSchema(P path) {
+    protected AbstractNodeSchema( P path ) {
         this.path = path;
     }
 
@@ -23,7 +24,7 @@ public abstract sealed class AbstractNodeSchema<P extends NodePath> implements N
     @Override
     public String toString() {
         String result = this.toString;
-        if (result == null) {
+        if ( result == null ) {
             result = "AbstractNodeSchema{" + "path=" + this.path + '}';
             this.toString = result;
         }

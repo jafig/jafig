@@ -5,14 +5,14 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-@Target({ElementType.METHOD, ElementType.PARAMETER, ElementType.FIELD, ElementType.RECORD_COMPONENT})
+@Target({ ElementType.METHOD , ElementType.PARAMETER , ElementType.FIELD , ElementType.RECORD_COMPONENT })
 @Retention(RetentionPolicy.SOURCE)
 public @interface OptionalForBuild {
     String name() default "";
 
     /**
-     * Controls whether this setter remains available after it has been called.
-     * Defaults to {@link GenerateBuilder#afterSet()}.
+     Controls whether this setter remains available after it has been called.
+     Defaults to {@link GenerateBuilder#afterSet()}.
      */
     AfterSet afterSet() default AfterSet.INHERIT;
 

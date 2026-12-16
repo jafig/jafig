@@ -5,10 +5,11 @@ import com.google.common.collect.ImmutableList;
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked
-public class ResultException extends JafigException.Unchecked {
+public class ResultException
+        extends JafigException.Unchecked {
     private final ImmutableList<Issue> issues;
 
-    public ResultException(ImmutableList<Issue> issues) {
+    public ResultException( ImmutableList<Issue> issues ) {
         throw new NotImplementedException();
     }
 

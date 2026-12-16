@@ -1,4 +1,4 @@
 package com.badminimum.jafig.api.storage;
 
-public interface ConfigStore extends ConfigReader, ConfigWriter {
-}
+public interface ConfigStore
+        extends ConfigReader, ConfigWriter {}

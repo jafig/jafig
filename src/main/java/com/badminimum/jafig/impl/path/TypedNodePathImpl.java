@@ -7,15 +7,16 @@ import com.google.common.reflect.TypeToken;
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked
-public class TypedNodePathImpl<T> extends AbstractNodePath implements TypedNodePath<T> {
+public class TypedNodePathImpl<T>
+        extends AbstractNodePath
+        implements TypedNodePath<T> {
     private final TypeToken<T> type;
     private final TypeToken<ValueNode<T>> targetNodeType;
 
-    public TypedNodePathImpl(TypeToken<T> typeToken, ImmutableList<String> keys) {
-        super(keys);
+    public TypedNodePathImpl( TypeToken<T> typeToken , ImmutableList<String> keys ) {
+        super( keys );
         this.type = typeToken;
-        this.targetNodeType = new TypeToken<>() {
-        };
+        this.targetNodeType = new TypeToken<>() {};
     }
 
     @Override

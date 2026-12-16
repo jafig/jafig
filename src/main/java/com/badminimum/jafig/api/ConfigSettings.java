@@ -5,15 +5,17 @@ import com.badminimum.jafig.api.schema.ConfigSchemaSettings;
 import com.badminimum.jafig.api.storage.ConfigReader;
 import com.badminimum.jafig.api.storage.ConfigWriter;
 
-public interface ConfigSettings extends ConfigSchemaSettings {
+public interface ConfigSettings
+        extends ConfigSchemaSettings {
     IssueHandler validationIssueHandler();
 
     IssueHandler serializationIssueHandler();
 
-    interface InMemory extends ConfigSettings {
-    }
+    interface InMemory
+            extends ConfigSettings {}
 
-    interface Persistent extends ConfigSettings {
+    interface Persistent
+            extends ConfigSettings {
         ConfigWriter writer();
 
         ConfigReader reader();

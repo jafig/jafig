@@ -10,16 +10,19 @@ import com.google.common.reflect.TypeToken;
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked
-public class PersistentConfigSettingsImpl extends AbstractConfigSettings implements ConfigSettings.Persistent {
+public class PersistentConfigSettingsImpl
+        extends AbstractConfigSettings
+        implements ConfigSettings.Persistent {
     private final ConfigWriter writer;
     private final ConfigReader reader;
     private final IssueHandler validationIssueHandler;
     private final IssueHandler serializationIssueHandler;
 
-    protected PersistentConfigSettingsImpl(ImmutableMap<TypeToken<?>, JafigSerializer<?>> serializers,
-            ConfigWriter writer, ConfigReader reader, IssueHandler validationIssueHandler,
-            IssueHandler serializationIssueHandler) {
-        super(serializers);
+    protected PersistentConfigSettingsImpl(
+            ImmutableMap<TypeToken<?>, JafigSerializer<?>> serializers , ConfigWriter writer , ConfigReader reader ,
+            IssueHandler validationIssueHandler , IssueHandler serializationIssueHandler
+    ) {
+        super( serializers );
         this.writer = writer;
         this.reader = reader;
         this.validationIssueHandler = validationIssueHandler;

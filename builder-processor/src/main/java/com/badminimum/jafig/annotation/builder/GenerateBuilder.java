@@ -15,7 +15,7 @@ public @interface GenerateBuilder {
     BuilderStyle style() default BuilderStyle.FLUENT;
 
     /**
-     * Default behavior for properties whose {@code afterSet} is {@link AfterSet#INHERIT}.
+     Default behavior for properties whose {@code afterSet} is {@link AfterSet#INHERIT}.
      */
     AfterSet afterSet() default AfterSet.KEEP;
 

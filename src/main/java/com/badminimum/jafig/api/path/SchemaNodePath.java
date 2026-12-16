@@ -5,6 +5,7 @@ import com.google.common.reflect.TypeToken;
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked
-public non-sealed interface SchemaNodePath<N extends NodeSchema> extends NodePath {
+public non-sealed interface SchemaNodePath<N extends NodeSchema>
+        extends NodePath {
     TypeToken<N> targetNodeType();
 }

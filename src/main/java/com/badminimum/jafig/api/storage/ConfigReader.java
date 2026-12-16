@@ -4,5 +4,5 @@ import com.badminimum.jafig.api.result.Result;
 import com.badminimum.jafig.api.schema.ConfigSchema;
 
 public interface ConfigReader {
-    Result<ReadConfig> read(ConfigSchema config);
+    Result<ReadConfig> read( ConfigSchema config );
 }

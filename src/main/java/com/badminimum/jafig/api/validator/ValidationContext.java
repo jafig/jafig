@@ -14,22 +14,24 @@ public interface ValidationContext<T extends @Nullable Object> {
 
     T value();
 
-    <V> Result<V> value(TypedNodePath<V> other); // get value of another node
+    <V> Result<V> value( TypedNodePath<V> other ); // get value of another node
 
     default IssueBuilder.RequiresKindAndSeverityAndMessageAndLocationAndCause issueBuilder() {
-        return this.issueBuilderFor(this.path()).input(this.value());
+        return this.issueBuilderFor( this.path() ).input( this.value() );
     }
 
-    default IssueBuilder.RequiresKindAndMessageAndLocationAndCause issueBuilder(Issue.Severity severity) {
-        return this.issueBuilderFor(this.path(), severity).input(this.value());
+    default IssueBuilder.RequiresKindAndMessageAndLocationAndCause issueBuilder( Issue.Severity severity ) {
+        return this.issueBuilderFor( this.path() , severity ).input( this.value() );
     }
 
-    default IssueBuilder.RequiresKindAndSeverityAndMessageAndInputAndLocationAndCause issueBuilderFor(NodePath path) {
-        return Issue.builder().phase(Issue.Phase.VALIDATION).nodePath(path);
+    default IssueBuilder.RequiresKindAndSeverityAndMessageAndInputAndLocationAndCause issueBuilderFor( NodePath path ) {
+        return Issue.builder().phase( Issue.Phase.VALIDATION ).nodePath( path );
     }
 
-    default IssueBuilder.RequiresKindAndMessageAndInputAndLocationAndCause issueBuilderFor(NodePath path,
-            Issue.Severity severity) {
-        return Issue.builder().phase(Issue.Phase.VALIDATION).severity(severity).nodePath(path);
+    default IssueBuilder.RequiresKindAndMessageAndInputAndLocationAndCause issueBuilderFor(
+            NodePath path ,
+            Issue.Severity severity
+    ) {
+        return Issue.builder().phase( Issue.Phase.VALIDATION ).severity( severity ).nodePath( path );
     }
 }

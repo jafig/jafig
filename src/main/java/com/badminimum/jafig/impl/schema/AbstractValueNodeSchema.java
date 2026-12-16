@@ -11,31 +11,48 @@ import com.google.common.reflect.TypeToken;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
-
 import java.util.Optional;
 
 @NullMarked
 @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
 public abstract sealed class AbstractValueNodeSchema<T extends @Nullable Object>
-        extends AbstractNodeSchema<TypedNodePath<T>> implements ValueNodeSchema<T> permits ValueNodeImpl {
+        extends AbstractNodeSchema<TypedNodePath<T>>
+        implements ValueNodeSchema<T>
+        permits ValueNodeImpl {
     protected final Optional<@NonNull T> defaultValue;
     protected final Validator<T> validator;
     protected final Optional<TypeToken<? extends JafigSerializer<@NonNull T>>> serializer;
     protected final Optional<EnvBinding<T>> envBinding;
     private @Nullable String toString;
 
-    protected AbstractValueNodeSchema(TypedNodePath<T> path, @Nullable T defaultValue, @Nullable Validator<T> validator,
-            @Nullable TypeToken<? extends JafigSerializer<@NonNull T>> serializer, @Nullable EnvBinding<T> envBinding) {
-        super(path);
-        this.defaultValue = Optional.ofNullable(defaultValue);
-        this.validator = (validator != null) ? validator : Validators.empty();
-        this.serializer = Optional.ofNullable(serializer);
-        this.envBinding = Optional.ofNullable(envBinding);
+    protected AbstractValueNodeSchema(
+            TypedNodePath<T> path , @Nullable T defaultValue , @Nullable Validator<T> validator ,
+            @Nullable TypeToken<? extends JafigSerializer<@NonNull T>> serializer , @Nullable EnvBinding<T> envBinding
+    ) {
+        super( path );
+        this.defaultValue = Optional.ofNullable( defaultValue );
+        this.validator = ( validator != null )
+                         ? validator
+                         : Validators.empty();
+        this.serializer = Optional.ofNullable( serializer );
+        this.envBinding = Optional.ofNullable( envBinding );
     }
 
     @Override
     public TypedNodePath<T> path() {
         return this.path;
+    }
+
+    @Override
+    public String toString() {
+        String result = this.toString;
+        if ( result == null ) {
+            result = "AbstractValueNodeSchema{" + "path=" + this.path + ", defaultValue=" + this.defaultValue +
+                     ", validator=" + this.validator + ", serializer=" + this.serializer + ", envBinding=" +
+                     this.envBinding + '}';
+            this.toString = result;
+        }
+        return result;
     }
 
     @Override
@@ -56,26 +73,5 @@ public abstract sealed class AbstractValueNodeSchema<T extends @Nullable Object>
     @Override
     public Optional<EnvBinding<T>> env() {
         return this.envBinding;
-    }
-
-    @Override
-    public String toString() {
-        String result = this.toString;
-        if (result == null) {
-            result = "AbstractValueNodeSchema{"
-                     + "path="
-                     + this.path
-                     + ", defaultValue="
-                     + this.defaultValue
-                     + ", validator="
-                     + this.validator
-                     + ", serializer="
-                     + this.serializer
-                     + ", envBinding="
-                     + this.envBinding
-                     + '}';
-            this.toString = result;
-        }
-        return result;
     }
 }

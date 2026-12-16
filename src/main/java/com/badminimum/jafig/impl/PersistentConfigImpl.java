@@ -11,15 +11,18 @@ import com.google.common.collect.ImmutableMap;
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked
-public class PersistentConfigImpl extends AbstractConfig<Config.Persistent, ConfigSettings.Persistent>
+public class PersistentConfigImpl
+        extends AbstractConfig<Config.Persistent, ConfigSettings.Persistent>
         implements Config.Persistent {
-    protected PersistentConfigImpl(ImmutableMap<NodePath, ? extends NodeSchema> structure,
-            ConfigSettings.Persistent settings) {
-        super(structure, settings);
+    protected PersistentConfigImpl(
+            ImmutableMap<NodePath, ? extends NodeSchema> structure ,
+            ConfigSettings.Persistent settings
+    ) {
+        super( structure , settings );
     }
 
     @Override
     public Result<Void> save() {
-        return Results.failure(new NotImplementedException());
+        return Results.failure( new NotImplementedException() );
     }
 }

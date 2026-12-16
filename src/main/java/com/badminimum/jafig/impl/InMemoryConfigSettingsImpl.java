@@ -8,13 +8,17 @@ import com.google.common.reflect.TypeToken;
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked
-public class InMemoryConfigSettingsImpl extends AbstractConfigSettings implements ConfigSettings.InMemory {
+public class InMemoryConfigSettingsImpl
+        extends AbstractConfigSettings
+        implements ConfigSettings.InMemory {
     private final IssueHandler validationIssueHandler;
     private final IssueHandler serializationIssueHandler;
 
-    protected InMemoryConfigSettingsImpl(ImmutableMap<TypeToken<?>, JafigSerializer<?>> serializers,
-            IssueHandler validationIssueHandler, IssueHandler serializationIssueHandler) {
-        super(serializers);
+    protected InMemoryConfigSettingsImpl(
+            ImmutableMap<TypeToken<?>, JafigSerializer<?>> serializers ,
+            IssueHandler validationIssueHandler , IssueHandler serializationIssueHandler
+    ) {
+        super( serializers );
         this.validationIssueHandler = validationIssueHandler;
         this.serializationIssueHandler = serializationIssueHandler;
     }

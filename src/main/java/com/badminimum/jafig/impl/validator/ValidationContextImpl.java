@@ -9,10 +9,15 @@ import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 @NullMarked
-public record ValidationContextImpl<T extends @Nullable Object>(TypedNodePath<T> path, @Nullable T value)
+public record ValidationContextImpl<T extends @Nullable Object>(
+        TypedNodePath<T> path ,
+
+        @Nullable
+        T value
+)
         implements ValidationContext<T> {
     @Override
-    public <V> Result<V> value(TypedNodePath<V> other) {
-        return Results.failure(new NotImplementedException());
+    public <V> Result<V> value( TypedNodePath<V> other ) {
+        return Results.failure( new NotImplementedException() );
     }
 }

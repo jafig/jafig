@@ -13,46 +13,44 @@ import com.badminimum.jafig.api.schema.NodeSchema;
 import com.badminimum.jafig.impl.schema.AbstractConfigSchema;
 import com.google.common.collect.ImmutableMap;
 import org.jspecify.annotations.NullMarked;
-
 import java.util.function.Consumer;
 
 @NullMarked
-public abstract class AbstractConfig<C extends Config<C>, CS extends ConfigSettings> extends AbstractConfigSchema<CS>
+public abstract class AbstractConfig<C extends Config<C>, CS extends ConfigSettings>
+        extends AbstractConfigSchema<CS>
         implements Config<C> {
-    protected AbstractConfig(ImmutableMap<NodePath, ? extends NodeSchema> structure, CS settings) {
-        super(structure, settings);
+    protected AbstractConfig( ImmutableMap<NodePath, ? extends NodeSchema> structure , CS settings ) {
+        super( structure , settings );
     }
 
     @Override
-    public <N extends NodeSchema> Result<N> node(SchemaNodePath<N> path) {
-        final NodeSchema node = this.structure.get(path);
-        if (node == null) {
-            return Results.failure(Issue
-                    .builder()
-                    .phase(Issue.Phase.OTHER)
-                    .kind(new Issue.Kind.NotFound())
-                    .severity(Issue.Severity.ERROR)
-                    .nodePath(path)
-                    .build());
+    public <N extends NodeSchema> Result<N> node( SchemaNodePath<N> path ) {
+        final NodeSchema node = this.structure.get( path );
+        if ( node == null ) {
+            return Results.failure( Issue.builder()
+                                         .phase( Issue.Phase.OTHER )
+                                         .kind( new Issue.Kind.NotFound() )
+                                         .severity( Issue.Severity.ERROR )
+                                         .nodePath( path )
+                                         .build() );
         }
 
-        if (!node.selfTypeToken().equals(path.targetNodeType())) {
-            return Results.failure(Issue
-                    .builder()
-                    .phase(Issue.Phase.OTHER)
-                    .kind(new Issue.Kind.TypeMismatch(path.targetNodeType()))
-                    .severity(Issue.Severity.ERROR)
-                    .nodePath(path)
-                    .input(node.selfTypeToken())
-                    .build());
+        if ( !node.selfTypeToken().equals( path.targetNodeType() ) ) {
+            return Results.failure( Issue.builder()
+                                         .phase( Issue.Phase.OTHER )
+                                         .kind( new Issue.Kind.TypeMismatch( path.targetNodeType() ) )
+                                         .severity( Issue.Severity.ERROR )
+                                         .nodePath( path )
+                                         .input( node.selfTypeToken() )
+                                         .build() );
         }
 
         //noinspection unchecked
-        return Results.success((N) node);
+        return Results.success( ( N ) node );
     }
 
     @Override
-    public Result<C> edit(Consumer<EditTransaction> transaction) {
-        return Results.failure(new NotImplementedException());
+    public Result<C> edit( Consumer<EditTransaction> transaction ) {
+        return Results.failure( new NotImplementedException() );
     }
 }

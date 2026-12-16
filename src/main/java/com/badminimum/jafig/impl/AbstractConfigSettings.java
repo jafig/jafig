@@ -8,8 +8,10 @@ import com.google.common.reflect.TypeToken;
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked
-public abstract class AbstractConfigSettings extends AbstractConfigSchemaSettings implements ConfigSettings {
-    protected AbstractConfigSettings(ImmutableMap<TypeToken<?>, JafigSerializer<?>> serializers) {
-        super(serializers);
+public abstract class AbstractConfigSettings
+        extends AbstractConfigSchemaSettings
+        implements ConfigSettings {
+    protected AbstractConfigSettings( ImmutableMap<TypeToken<?>, JafigSerializer<?>> serializers ) {
+        super( serializers );
     }
 }
