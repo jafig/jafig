@@ -3,8 +3,6 @@ package com.badminimum.jafig.impl;
 import com.badminimum.jafig.api.ConfigSettings;
 import com.badminimum.jafig.api.result.issue.IssueHandler;
 import com.badminimum.jafig.api.serialization.JafigSerializer;
-import com.badminimum.jafig.api.storage.ConfigReader;
-import com.badminimum.jafig.api.storage.ConfigWriter;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.reflect.TypeToken;
 import org.jspecify.annotations.NullMarked;
