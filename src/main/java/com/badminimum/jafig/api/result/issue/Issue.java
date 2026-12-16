@@ -7,6 +7,7 @@ import com.badminimum.jafig.annotation.builder.GenerateBuilder;
 import com.badminimum.jafig.annotation.builder.OptionalForBuild;
 import com.badminimum.jafig.annotation.builder.RequiredForBuild;
 import com.badminimum.jafig.api.path.NodePath;
+import com.badminimum.jafig.api.result.Result;
 import com.badminimum.jafig.impl.result.issue.IssueBuilderImpl;
 import com.google.common.reflect.TypeToken;
 import org.jspecify.annotations.NullMarked;
@@ -69,8 +70,9 @@ public interface Issue {
 
     sealed interface Kind
             permits Kind.Conflict, Kind.FormatMismatch, Kind.IOError, Kind.InvalidValue, Kind.MissingValue,
-                    Kind.NotFound, Kind.Other, Kind.OutOfRange, Kind.TypeMismatch, Kind.UnexpectedError,
-                    Kind.Unsupported {
+                    Kind.NotFound, Kind.Other, Kind.OutOfRange, Kind.PreviousResultFailed, Kind.PreviousResultHadErrors,
+                    Kind.PreviousResultHadIssues, Kind.PreviousResultHadWarnings, Kind.TypeMismatch,
+                    Kind.UnexpectedError, Kind.Unsupported {
 
         String code();
 
@@ -174,6 +176,38 @@ public interface Issue {
             @Override
             public String code() {
                 return "UNEXPECTED ERROR";
+            }
+        }
+
+        record PreviousResultFailed( Result<?> result )
+                implements Kind {
+            @Override
+            public String code() {
+                return "PREVIOUS RESULT FAILED";
+            }
+        }
+
+        record PreviousResultHadErrors( Result<?> result )
+                implements Kind {
+            @Override
+            public String code() {
+                return "PREVIOUS RESULT HAD ERRORS";
+            }
+        }
+
+        record PreviousResultHadWarnings( Result<?> result )
+                implements Kind {
+            @Override
+            public String code() {
+                return "PREVIOUS RESULT HAD WARNINGS";
+            }
+        }
+
+        record PreviousResultHadIssues( Result<?> result )
+                implements Kind {
+            @Override
+            public String code() {
+                return "PREVIOUS RESULT HAD ISSUES";
             }
         }
 

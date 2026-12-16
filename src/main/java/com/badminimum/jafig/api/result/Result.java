@@ -28,6 +28,8 @@ public sealed interface Result<T extends @Nullable Object>
 
     Result<Void> ignoreElement();
 
+    <R> Result<R> coerce();
+
     Result<T> mapIssues( Function<Issue, Optional<Issue>> transformer );
 
     <U> Result<Pair<T, U>> combine( Result<? extends U> other );
