@@ -14,12 +14,12 @@ public abstract sealed class AbstractGroupNode<P extends NodePath>
         super( path );
     }
 
-    static final class ListImpl
+    public static final class ListImpl
             extends AbstractGroupNode<ListNodePath>
             implements GroupNode.List {
         private final TypeToken<List> selfTypeToken = TypeToken.of( List.class );
 
-        private ListImpl( ListNodePath path ) {
+        public ListImpl( ListNodePath path ) {
             super( path );
         }
 

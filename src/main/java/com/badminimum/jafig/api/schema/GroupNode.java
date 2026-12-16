@@ -1,6 +1,11 @@
 package com.badminimum.jafig.api.schema;
 
+import com.badminimum.jafig.annotation.builder.AfterSet;
+import com.badminimum.jafig.annotation.builder.BuilderType;
+import com.badminimum.jafig.annotation.builder.GenerateBuilder;
+import com.badminimum.jafig.annotation.builder.RequiredForBuild;
 import com.badminimum.jafig.api.path.ListNodePath;
+import com.badminimum.jafig.impl.schema.ListNodeBuilderImpl;
 import com.google.common.reflect.TypeToken;
 
 public sealed interface GroupNode
@@ -11,8 +16,14 @@ public sealed interface GroupNode
     /// - ...
     /// - ...
     /// ```
+    @GenerateBuilder(name = "ListNodeBuilder", type = BuilderType.REQUIRED_FIELDS, afterSet = AfterSet.HIDE)
     non-sealed interface List
             extends GroupNode {
+        static ListNodeBuilder builder() {
+            return new ListNodeBuilderImpl();
+        }
+
+        @RequiredForBuild
         @Override
         ListNodePath path();
 
